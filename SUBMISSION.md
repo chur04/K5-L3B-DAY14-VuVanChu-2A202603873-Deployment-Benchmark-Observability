@@ -112,3 +112,17 @@ Người học thao tác Railway Dashboard, cung cấp URL, tự chạy lại sc
 và lưu ba ảnh. Trợ lý AI đã mở kiểm tra nội dung cả ba ảnh, kiểm tra HTTP và
 cập nhật hồ sơ. **Xác nhận CP6 hoàn thành trong workspace**; chưa thay thế thao tác
 commit/push và nộp LMS. CP7–CP8 vẫn chưa hoàn thành.
+
+## Cập nhật CP7 — 26/11/2026
+
+- [x] Histogram agent_question_length_chars và kiểm tra metric thực tế.
+- [x] Bốn mức concurrency 1/10/50/100, mỗi lượt 300 request, lưu đủ JSON.
+- [x] Ba mức slow rate 0/0.03/0.1 ở concurrency 20, mỗi lượt 300 request.
+- [x] Eval v1, v2 baseline và v2 fixed; cuối cùng 23/23, không regression, gate PASS.
+- [x] Giải thích dùng exit code/required CI check để chặn merge.
+- [x] BENCHMARK_REPORT.md đã điền phần CP7 từ JSON thật; mười JSON có tại root reports.
+
+Bằng chứng và lệnh trong [manifest](reports/cp7/run-manifest.json), kết quả cuối
+tại [eval_v2_fixed.json](reports/eval_v2_fixed.json). Các FAIL hiệu năng được giữ
+nguyên và phân tích, không phải điều kiện CP7 buộc mọi tải đều PASS SLO.
+CP7 đã hoàn thành tại workspace; **CP8 và hồ sơ nộp cuối vẫn chưa hoàn thành**.

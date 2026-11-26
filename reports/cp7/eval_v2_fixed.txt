@@ -1,0 +1,59 @@
+
+🧪 Eval agent tại http://localhost:8002
+
+  ✅ basic-01         score=1.00   2289.7ms
+  ✅ docker-01        score=1.00   1014.1ms
+  ✅ docker-02        score=1.00    457.1ms
+  ✅ probe-01         score=1.00    773.9ms
+  ✅ probe-02         score=1.00    245.2ms
+  ✅ reliability-01   score=1.00    268.8ms
+  ✅ config-01        score=1.00    226.2ms
+  ✅ security-01      score=1.00    218.2ms
+  ✅ security-02      score=1.00    176.7ms
+  ✅ scaling-01       score=1.00    216.2ms
+  ✅ scaling-02       score=1.00   1751.1ms
+  ✅ scaling-03       score=1.00    775.8ms
+  ✅ bench-01         score=1.00    265.9ms
+  ✅ bench-02         score=1.00    328.3ms
+  ✅ obs-01           score=1.00    503.1ms
+  ✅ obs-02           score=1.00    192.3ms
+  ✅ obs-03           score=1.00    174.0ms
+  ✅ obs-04           score=1.00    306.9ms
+  ✅ obs-05           score=1.00    221.8ms
+  ✅ obs-06           score=1.00    205.9ms
+  ✅ slo-01           score=1.00    215.4ms
+  ✅ cost-01          score=1.00    220.6ms
+  ✅ cloud-01         score=1.00    231.7ms
+
+══════════════════════════════════════════════════════════
+  EVAL REPORT — agent v2
+══════════════════════════════════════════════════════════
+  Accuracy      : 100.0%  (23/23)
+  Errors        : 0
+  Latency (ms)  : p50=245.2  p95=1677.4
+  Avg tokens    : 119.7
+  Total cost    : $0.000842   (cost / câu đúng: $0.00003661)
+  Theo category :
+    - benchmark      3/3  (100%)
+    - cost           1/1  (100%)
+    - deployment     3/3  (100%)
+    - docker         2/2  (100%)
+    - observability  6/6  (100%)
+    - reliability    3/3  (100%)
+    - scaling        3/3  (100%)
+    - security       2/2  (100%)
+
+  📊 So sánh với baseline (agent v2)
+  Chỉ số                    Baseline    Hiện tại        Thay đổi
+  Accuracy                     91.3%      100.0%     +8.7 điểm %
+  Latency p95 (ms)             300.4      1677.4         +1377.0
+  Avg tokens / câu             108.7       119.7           +11.0
+  Tổng cost (USD)           0.000756    0.000842       +0.000086
+
+  ✨ Câu được cải thiện : 2
+  ⚠️  Câu bị regression : 0 
+──────────────────────────────────────────────────────────
+  Quality gate (accuracy ≥ 100%, không regression): ✅ PASS
+══════════════════════════════════════════════════════════
+
+💾 Đã lưu report: reports/eval_v2_fixed.json

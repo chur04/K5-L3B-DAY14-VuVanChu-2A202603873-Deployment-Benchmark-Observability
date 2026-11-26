@@ -1,0 +1,10 @@
+{"ts": "2026-11-26T09:51:46.741862+00:00", "event": "startup", "agent_version": "v2", "model": "mock-llm-small", "port": 8002}
+INFO:     Started server process [9032]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+{"ts": "2026-11-26T09:51:46.884933+00:00", "event": "http_request", "request_id": "877c20ffd8ef", "method": "GET", "route": "/health", "status": 200, "ms": 1.1}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9032]

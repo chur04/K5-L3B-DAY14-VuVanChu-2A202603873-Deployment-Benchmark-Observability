@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "lengths": [
+    20,
+    51
+  ],
+  "ask_statuses": [
+    200,
+    200
+  ],
+  "count": 2,
+  "sum": 71,
+  "unknown_routes_grouped": 20
+}

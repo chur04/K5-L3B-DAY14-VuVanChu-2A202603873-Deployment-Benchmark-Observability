@@ -1,0 +1,35 @@
+{"ts": "2026-11-26T09:55:45.211191+00:00", "event": "startup", "agent_version": "v2", "model": "mock-llm-small", "port": 8002}
+INFO:     Started server process [9129]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+{"ts": "2026-11-26T09:55:45.463036+00:00", "event": "http_request", "request_id": "d7db325e3620", "method": "GET", "route": "/health", "status": 200, "ms": 2.8}
+{"ts": "2026-11-26T09:55:45.636110+00:00", "event": "llm_call", "request_id": "6b98c75a3be9", "model": "mock-llm-small", "agent_version": "v2", "input_tokens": 31, "output_tokens": 24, "cost_usd": 1.9e-05, "llm_ms": 126.4, "retrieved": false}
+{"ts": "2026-11-26T09:55:45.638602+00:00", "event": "http_request", "request_id": "6b98c75a3be9", "method": "POST", "route": "/ask", "status": 200, "ms": 147.1}
+{"ts": "2026-11-26T09:55:45.800842+00:00", "event": "llm_call", "request_id": "06859880633f", "model": "mock-llm-small", "agent_version": "v2", "input_tokens": 38, "output_tokens": 24, "cost_usd": 2e-05, "llm_ms": 135.5, "retrieved": false}
+{"ts": "2026-11-26T09:55:45.802214+00:00", "event": "http_request", "request_id": "06859880633f", "method": "POST", "route": "/ask", "status": 200, "ms": 159.0}
+{"ts": "2026-11-26T09:55:45.811132+00:00", "event": "http_request", "request_id": "022a7e24235b", "method": "POST", "route": "/ask", "status": 422, "ms": 5.6}
+{"ts": "2026-11-26T09:55:45.814060+00:00", "event": "http_request", "request_id": "639062862428", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.815804+00:00", "event": "http_request", "request_id": "7c43cab9edb2", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.817584+00:00", "event": "http_request", "request_id": "bbff472079fa", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.819929+00:00", "event": "http_request", "request_id": "c301bd9b4489", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.821686+00:00", "event": "http_request", "request_id": "ddf58bdb89ca", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.823293+00:00", "event": "http_request", "request_id": "3431199d8b6c", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.825028+00:00", "event": "http_request", "request_id": "5d4570bc0001", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.4}
+{"ts": "2026-11-26T09:55:45.827837+00:00", "event": "http_request", "request_id": "0016fbe5c891", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.4}
+{"ts": "2026-11-26T09:55:45.830047+00:00", "event": "http_request", "request_id": "9219086d9e52", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.831700+00:00", "event": "http_request", "request_id": "92861e8c4682", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.834059+00:00", "event": "http_request", "request_id": "e21b02f33b7d", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.835664+00:00", "event": "http_request", "request_id": "56f99c3c26ea", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.837132+00:00", "event": "http_request", "request_id": "f76cbe46eaee", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.838548+00:00", "event": "http_request", "request_id": "d52416e08628", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.843291+00:00", "event": "http_request", "request_id": "86f9eb8c8ebc", "method": "GET", "route": "unmatched", "status": 404, "ms": 1.0}
+{"ts": "2026-11-26T09:55:45.847252+00:00", "event": "http_request", "request_id": "b8fde19a4c20", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.849709+00:00", "event": "http_request", "request_id": "91d6ec0a3eb9", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.851099+00:00", "event": "http_request", "request_id": "0184dc76f499", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.2}
+{"ts": "2026-11-26T09:55:45.852683+00:00", "event": "http_request", "request_id": "d4dcabb7e733", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+{"ts": "2026-11-26T09:55:45.854811+00:00", "event": "http_request", "request_id": "37b143b9ee4a", "method": "GET", "route": "unmatched", "status": 404, "ms": 0.3}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9129]

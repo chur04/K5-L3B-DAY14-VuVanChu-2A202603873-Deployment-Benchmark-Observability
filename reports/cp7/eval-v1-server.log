@@ -1,0 +1,56 @@
+{"ts": "2026-11-26T09:52:19.577990+00:00", "event": "startup", "agent_version": "v1", "model": "mock-llm-small", "port": 8001}
+INFO:     Started server process [9072]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+{"ts": "2026-11-26T09:52:20.725096+00:00", "event": "http_request", "request_id": "7c7d63f01df3", "method": "GET", "route": "/health", "status": 200, "ms": 7.3}
+{"ts": "2026-11-26T09:52:23.190830+00:00", "event": "llm_call", "request_id": "1430eb5565b4", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 30, "output_tokens": 19, "cost_usd": 1.6e-05, "llm_ms": 176.4, "retrieved": false}
+{"ts": "2026-11-26T09:52:23.196541+00:00", "event": "http_request", "request_id": "1430eb5565b4", "method": "POST", "route": "/ask", "status": 200, "ms": 183.7}
+{"ts": "2026-11-26T09:52:23.362672+00:00", "event": "llm_call", "request_id": "c41da63c6517", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 38, "output_tokens": 18, "cost_usd": 1.6e-05, "llm_ms": 153.7, "retrieved": false}
+{"ts": "2026-11-26T09:52:23.370441+00:00", "event": "http_request", "request_id": "c41da63c6517", "method": "POST", "route": "/ask", "status": 200, "ms": 163.8}
+{"ts": "2026-11-26T09:52:23.526438+00:00", "event": "llm_call", "request_id": "d30d59a11d68", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 38, "output_tokens": 18, "cost_usd": 1.6e-05, "llm_ms": 142.2, "retrieved": false}
+{"ts": "2026-11-26T09:52:23.529621+00:00", "event": "http_request", "request_id": "d30d59a11d68", "method": "POST", "route": "/ask", "status": 200, "ms": 147.9}
+{"ts": "2026-11-26T09:52:23.690240+00:00", "event": "llm_call", "request_id": "cd3d702734ec", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 33, "output_tokens": 24, "cost_usd": 1.9e-05, "llm_ms": 146.1, "retrieved": false}
+{"ts": "2026-11-26T09:52:23.692428+00:00", "event": "http_request", "request_id": "cd3d702734ec", "method": "POST", "route": "/ask", "status": 200, "ms": 151.0}
+{"ts": "2026-11-26T09:52:23.852719+00:00", "event": "llm_call", "request_id": "0c39e4faaae2", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 36, "output_tokens": 20, "cost_usd": 1.7e-05, "llm_ms": 150.0, "retrieved": false}
+{"ts": "2026-11-26T09:52:23.854993+00:00", "event": "http_request", "request_id": "0c39e4faaae2", "method": "POST", "route": "/ask", "status": 200, "ms": 155.3}
+{"ts": "2026-11-26T09:52:24.046398+00:00", "event": "llm_call", "request_id": "facb12de4b6d", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 37, "output_tokens": 17, "cost_usd": 1.6e-05, "llm_ms": 173.8, "retrieved": false}
+{"ts": "2026-11-26T09:52:24.048622+00:00", "event": "http_request", "request_id": "facb12de4b6d", "method": "POST", "route": "/ask", "status": 200, "ms": 178.9}
+{"ts": "2026-11-26T09:52:24.235257+00:00", "event": "llm_call", "request_id": "2f1d05df136a", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 37, "output_tokens": 20, "cost_usd": 1.8e-05, "llm_ms": 165.6, "retrieved": false}
+{"ts": "2026-11-26T09:52:24.241389+00:00", "event": "http_request", "request_id": "2f1d05df136a", "method": "POST", "route": "/ask", "status": 200, "ms": 173.4}
+{"ts": "2026-11-26T09:52:24.432082+00:00", "event": "llm_call", "request_id": "110d018212b2", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 39, "output_tokens": 17, "cost_usd": 1.6e-05, "llm_ms": 174.7, "retrieved": false}
+{"ts": "2026-11-26T09:52:24.553832+00:00", "event": "http_request", "request_id": "110d018212b2", "method": "POST", "route": "/ask", "status": 200, "ms": 298.0}
+{"ts": "2026-11-26T09:52:24.819017+00:00", "event": "llm_call", "request_id": "2a589fe55ebe", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 34, "output_tokens": 20, "cost_usd": 1.7e-05, "llm_ms": 184.8, "retrieved": false}
+{"ts": "2026-11-26T09:52:24.822500+00:00", "event": "http_request", "request_id": "2a589fe55ebe", "method": "POST", "route": "/ask", "status": 200, "ms": 189.8}
+{"ts": "2026-11-26T09:52:24.991613+00:00", "event": "llm_call", "request_id": "8e574a6b4302", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 36, "output_tokens": 24, "cost_usd": 2e-05, "llm_ms": 133.0, "retrieved": false}
+{"ts": "2026-11-26T09:52:24.993301+00:00", "event": "http_request", "request_id": "8e574a6b4302", "method": "POST", "route": "/ask", "status": 200, "ms": 137.0}
+{"ts": "2026-11-26T09:52:25.156967+00:00", "event": "llm_call", "request_id": "715c9285ed9d", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 39, "output_tokens": 20, "cost_usd": 1.8e-05, "llm_ms": 158.2, "retrieved": false}
+{"ts": "2026-11-26T09:52:25.158224+00:00", "event": "http_request", "request_id": "715c9285ed9d", "method": "POST", "route": "/ask", "status": 200, "ms": 160.3}
+{"ts": "2026-11-26T09:52:25.352299+00:00", "event": "llm_call", "request_id": "89ca826aee6e", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 37, "output_tokens": 24, "cost_usd": 2e-05, "llm_ms": 186.1, "retrieved": false}
+{"ts": "2026-11-26T09:52:25.353526+00:00", "event": "http_request", "request_id": "89ca826aee6e", "method": "POST", "route": "/ask", "status": 200, "ms": 188.8}
+{"ts": "2026-11-26T09:52:25.512633+00:00", "event": "llm_call", "request_id": "e9a6a983e8aa", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 38, "output_tokens": 24, "cost_usd": 2e-05, "llm_ms": 155.1, "retrieved": false}
+{"ts": "2026-11-26T09:52:25.514157+00:00", "event": "http_request", "request_id": "e9a6a983e8aa", "method": "POST", "route": "/ask", "status": 200, "ms": 157.4}
+{"ts": "2026-11-26T09:52:25.676592+00:00", "event": "llm_call", "request_id": "60c373e314e0", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 37, "output_tokens": 19, "cost_usd": 1.7e-05, "llm_ms": 154.0, "retrieved": false}
+{"ts": "2026-11-26T09:52:25.678838+00:00", "event": "http_request", "request_id": "60c373e314e0", "method": "POST", "route": "/ask", "status": 200, "ms": 157.6}
+{"ts": "2026-11-26T09:52:25.867482+00:00", "event": "llm_call", "request_id": "9fb9f8d0d00a", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 39, "output_tokens": 20, "cost_usd": 1.8e-05, "llm_ms": 184.3, "retrieved": false}
+{"ts": "2026-11-26T09:52:25.868427+00:00", "event": "http_request", "request_id": "9fb9f8d0d00a", "method": "POST", "route": "/ask", "status": 200, "ms": 186.5}
+{"ts": "2026-11-26T09:52:26.052536+00:00", "event": "llm_call", "request_id": "68bed00fad45", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 41, "output_tokens": 24, "cost_usd": 2.1e-05, "llm_ms": 181.1, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.053618+00:00", "event": "http_request", "request_id": "68bed00fad45", "method": "POST", "route": "/ask", "status": 200, "ms": 182.7}
+{"ts": "2026-11-26T09:52:26.236975+00:00", "event": "llm_call", "request_id": "9a199d6a359f", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 43, "output_tokens": 24, "cost_usd": 2.1e-05, "llm_ms": 178.6, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.237874+00:00", "event": "http_request", "request_id": "9a199d6a359f", "method": "POST", "route": "/ask", "status": 200, "ms": 181.5}
+{"ts": "2026-11-26T09:52:26.376857+00:00", "event": "llm_call", "request_id": "b2b10107d890", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 35, "output_tokens": 17, "cost_usd": 1.5e-05, "llm_ms": 135.7, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.377927+00:00", "event": "http_request", "request_id": "b2b10107d890", "method": "POST", "route": "/ask", "status": 200, "ms": 137.4}
+{"ts": "2026-11-26T09:52:26.520464+00:00", "event": "llm_call", "request_id": "d272c9305d83", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 40, "output_tokens": 17, "cost_usd": 1.6e-05, "llm_ms": 137.8, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.521777+00:00", "event": "http_request", "request_id": "d272c9305d83", "method": "POST", "route": "/ask", "status": 200, "ms": 140.9}
+{"ts": "2026-11-26T09:52:26.694291+00:00", "event": "llm_call", "request_id": "7769afc7c55c", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 38, "output_tokens": 17, "cost_usd": 1.6e-05, "llm_ms": 167.3, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.695500+00:00", "event": "http_request", "request_id": "7769afc7c55c", "method": "POST", "route": "/ask", "status": 200, "ms": 169.2}
+{"ts": "2026-11-26T09:52:26.828606+00:00", "event": "llm_call", "request_id": "044cd2d79d32", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 36, "output_tokens": 24, "cost_usd": 2e-05, "llm_ms": 128.8, "retrieved": false}
+{"ts": "2026-11-26T09:52:26.831857+00:00", "event": "http_request", "request_id": "044cd2d79d32", "method": "POST", "route": "/ask", "status": 200, "ms": 133.6}
+{"ts": "2026-11-26T09:52:27.012918+00:00", "event": "llm_call", "request_id": "55de16422549", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 37, "output_tokens": 17, "cost_usd": 1.6e-05, "llm_ms": 175.9, "retrieved": false}
+{"ts": "2026-11-26T09:52:27.014167+00:00", "event": "http_request", "request_id": "55de16422549", "method": "POST", "route": "/ask", "status": 200, "ms": 178.7}
+{"ts": "2026-11-26T09:52:27.192615+00:00", "event": "llm_call", "request_id": "6be1f9faaa9c", "model": "mock-llm-small", "agent_version": "v1", "input_tokens": 35, "output_tokens": 17, "cost_usd": 1.5e-05, "llm_ms": 174.2, "retrieved": false}
+{"ts": "2026-11-26T09:52:27.193668+00:00", "event": "http_request", "request_id": "6be1f9faaa9c", "method": "POST", "route": "/ask", "status": 200, "ms": 177.0}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9072]

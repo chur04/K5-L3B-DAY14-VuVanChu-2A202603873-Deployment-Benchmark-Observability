@@ -58,6 +58,16 @@ class LLMResult:
 # Mỗi entry: (các từ khoá kích hoạt, nội dung tài liệu)
 # ─────────────────────────────────────────────────────────
 KNOWLEDGE_BASE: list[tuple[list[str], str]] = [
+    (["jwt", "api key", "xác thực"],
+     "JWT là token có chữ ký, chứa các claim và có thể chứa thời điểm hết hạn (exp). "
+     "Server phải xác minh chữ ký và kiểm tra hết hạn theo chính sách xác thực. "
+     "API key là chuỗi bí mật được đối chiếu phía server, thường không tự chứa claim; "
+     "thời hạn và thu hồi key được quản lý phía server."),
+    (["hpa", "kubernetes", "autoscaling"],
+     "Kubernetes Horizontal Pod Autoscaler (HPA) điều chỉnh số replica dựa trên CPU, "
+     "memory hoặc custom metrics như request rate. Cần cấu hình target metric và "
+     "nguồn metrics phù hợp: Metrics Server cho resource metrics, adapter cho custom metrics; "
+     "HPA không tự có sẵn mọi metric nếu chưa cấu hình."),
     (["multi-stage", "multi stage"],
      "Multi-stage build tách Dockerfile thành stage builder (cài compiler, build dependencies) "
      "và stage runtime chỉ copy kết quả cần thiết. Image cuối nhỏ hơn và ít lỗ hổng bảo mật hơn."),

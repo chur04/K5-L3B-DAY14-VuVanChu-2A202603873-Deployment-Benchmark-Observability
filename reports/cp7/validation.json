@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-26T16:57:55.251646+07:00",
+  "required_reports": 10,
+  "reports_copied_byte_identical": true,
+  "load_requests": 2100,
+  "eval_passed": [
+    1,
+    21,
+    23
+  ],
+  "final_gate_passed": true,
+  "final_regressions": [],
+  "metric_checks_passed": true,
+  "protected_sha256": {
+    "06-lab-complete/check_production_ready.py": "73E4A70C13BA1127FFD7FAFE14D2B9F6CE6EC016DCCAFD8CA3D416CF8817268A",
+    "06-lab-complete/benchmark-observability/develop/eval/golden_dataset.jsonl": "22E672344EF72779959F3CF480391CEF247B2F8CE86415010DDEA9B315E959EC"
+  },
+  "kb_final_sha256": "5268d64fee9b0ac689b387fbec877faf690201398d2d77fb1e362205af3b3053",
+  "app_final_sha256": "620d4ca8755d71996900b65f62fae7ddfdfea53c1744c2ef3c1befea8d787ae3"
+}

@@ -3,7 +3,9 @@
 Tài liệu được hoàn thành theo từng checkpoint. Hiện đã hoàn thành **CP1 / Part 1**,
 **CP2 / Part 2**, **CP3 / Part 4 — API Security**, **CP4 / Part 5 — Scaling & Reliability**
 và **CP5 / Part 6 — PASS 12/12**. **CP6 / Part 3 đã hoàn thành: deploy Railway,
-4/4 phép thử public đạt và đủ ba ảnh triển khai**. CP7–CP8 chưa hoàn thành.
+4/4 phép thử public đạt và đủ ba ảnh triển khai**. **CP7 đã hoàn thành: đủ bảy
+load reports, ba eval reports, quality gate 23/23 và metric độ dài câu hỏi**.
+CP8 chưa hoàn thành.
 
 ## Part 1 — Localhost vs Production (CP1)
 
@@ -889,6 +891,113 @@ ghi đồng thời session Part 5 và token ước lượng của mock Part 6.
 Tại thời điểm rà soát CP1–CP5, CP6–CP8 chưa hoàn thành; trạng thái CP6 mới nhất
 được cập nhật ở đầu tài liệu và mục Part 3.
 
+## Part 7 — Benchmark local (CP7)
+
+### Exercise 7.1 — Counter, Gauge, Histogram và cardinality
+
+Đã chạy agent develop v1/v2 bằng Python 3.12.3 trong Ubuntu WSL2, lần lượt port
+8001/8002, mỗi agent một process. Các lượt đo chạy tuần tự; server được dừng sau
+mỗi cấu hình, không tác động deployment Railway.
+
+Ví dụ thật từ [question-length-metrics.txt](reports/cp7/question-length-metrics.txt):
+
+| Loại | Ví dụ metric quan sát | Ý nghĩa |
+|---|---|---|
+| Counter | http_requests_total{method="GET",route="unmatched",status="404"} = 20 | Đếm 20 request tới URL không tồn tại; dùng rate() để tính tốc độ. |
+| Gauge | agent_info{model="mock-llm-small",version="v2"} = 1 | Giá trị biểu thị phiên bản/model đang chạy; agent_in_flight_requests là Gauge đo request đang xử lý. |
+| Histogram | agent_question_length_chars_count = 2, _sum = 71, bucket le=20 là 1 và le=100 là 2 | Phân bố độ dài hai câu hỏi 20 và 51 ký tự, các bucket tích lũy. |
+
+Đã thêm Histogram `agent_question_length_chars` vào develop/app.py, bucket
+20/50/100/200/500/1000/2000 ký tự, không gắn label theo câu hỏi/độ dài. Observe
+trước gọi LLM, nên đếm cả câu hỏi hợp lệ mà upstream có thể lỗi; input bị Pydantic
+từ chối không đi vào endpoint và không được đếm.
+
+Middleware dùng route template (route.path), fallback `unmatched`, để không sinh
+một time series cho từng URL bot quét. Nếu dùng request.url.path, hàng nghìn URL lạ
+sẽ tạo hàng nghìn label value, làm tăng RAM và chi phí truy vấn. Phép thử HTTP thật
+20 URL khác nhau xác nhận cùng nằm trong một series `unmatched`; không có chuỗi
+`unknown-` trong metric export. Bằng chứng: [metric-check.json](reports/cp7/metric-check.json).
+
+Metric mới được thêm sau khi thu các JSON load/eval dưới đây. Kiểm tra riêng trên
+code cuối đã đạt; số đo cũ giữ nguyên, không trình bày như đã benchmark lại sau
+instrumentation. Script: `scripts/verify-cp7-metrics.py` (chạy trong WSL2).
+
+### Exercise 7.2 — Bảy lượt load test, SLO và tail latency
+
+Đã chạy nguyên load_test.py của lab, 300 request/lượt, model nhỏ, mock latency
+120 ms + jitter 60 ms; slow delay thêm 1500 ms, error rate cấu hình 1%.
+Load generator và server cùng máy; Docker observability vẫn chạy nền, không
+coi đây là phép đo capacity trên hạ tầng chuyên biệt.
+
+| Concurrency | RPS | p50 ms | p95 ms | p99 ms | Error rate | SLO |
+|---|---|---|---|---|---|---|
+| 1 | 3.86 | 190.0 | 274.9 | 1695.8 | 0.67% | PASS |
+| 10 | 36.13 | 195.3 | 224.2 | 1698.5 | 2.00% | PASS |
+| 50 | 87.60 | 255.7 | 444.7 | 1731.5 | 1.00% | PASS |
+| 100 | 31.80 | 2633.8 | 5744.4 | 6008.9 | 1.67% | FAIL |
+
+Tải 100 có throughput thấp hơn 50 và p95 vượt 500 ms. Async I/O không làm RPS
+tăng tuyến tính mãi: còn HTTP/client/event loop và queuing. Không suy đoán nút thắt
+CPU cụ thể nếu chưa profile. Chỉ 300 request mỗi lượt nên không kết luận tải bền vững.
+
+| MOCK_SLOW_RATE (concurrency 20) | avg ms | p95 ms | p99 ms | SLO |
+|---|---|---|---|---|
+| 0 | 193.1 | 223.9 | 240.3 | PASS |
+| 0.03 | 275.6 | 1659.1 | 1715.2 | FAIL |
+| 0.1 | 803.9 | 2245.8 | 2578.2 | FAIL |
+
+p99 nhạy với nhóm request chậm nhỏ; p95 cũng tăng khi số request chậm đủ lớn.
+Average trộn các request nhanh/chậm nên che giấu tail. Tỷ lệ cấu hình là xác suất,
+không đảm bảo đúng 3% request chậm trong 300 mẫu; ở lượt 0.03 này p95 vẫn FAIL.
+Latency chỉ tính HTTP 200; error rate và RPS tính mọi response. Warm-up không tính
+trong 300 request. Giữ nguyên các FAIL và exit code 1, không chạy lại để chọn số đẹp.
+
+### Exercise 7.3 — Eval, sửa KB và quality gate
+
+| Chỉ số | v1 | v2 baseline | v2 sửa KB |
+|---|---|---|---|
+| Câu đạt | 1/23 | 21/23 | 23/23 |
+| Avg tokens/câu | 57.1 | 108.7 | 119.7 |
+| Tổng cost mock USD | 0.000405 | 0.000756 | 0.000842 |
+| Cost/câu đúng USD | 0.00040455 | 0.00003599 | 0.00003661 |
+| Quality gate | FAIL (min 80%) | PASS (min 80%, không regression v1) | PASS (min 100%, không regression v2) |
+
+Baseline v2 thiếu toàn bộ keyword ở security-02 (token, hết hạn, chữ ký) và
+scaling-03 (cpu, memory, custom metrics). Chỉ thêm hai entry JWT/API key và HPA
+vào KNOWLEDGE_BASE develop, giữ nguyên scorer/retrieval/golden dataset, restart
+v2 rồi chạy lệnh yêu cầu min-accuracy 1.0 với baseline eval_v2.json.
+Kết quả: **23/23, 0 HTTP error sau retry, 0 regression, Quality gate PASS**.
+Đây là pass theo rubric ≥60% keyword/câu, không chứng minh năng lực LLM tổng quát.
+
+Cost/câu đúng tính tổng chi phí mọi câu chia số câu đúng, nên tính cả chi phí đã
+bỏ vào câu sai; phù hợp hơn cost/câu khi so phiên bản chất lượng khác nhau. V2
+tốn thêm context/token nhưng cost/câu đúng thấp hơn v1; sửa KB tăng coverage lên
+23/23 với tổng cost tăng. Đây là giá/token mô phỏng, không có hóa đơn LLM thật.
+
+**CI:** dùng baseline được review từ nhánh chính, khởi động v2 và đợi health rồi
+chạy eval với min-accuracy 1.0 và --baseline. Exit code 1 khi thiếu accuracy hoặc
+có regression sẽ làm required CI check fail và chặn merge; exit 0 mới thông qua.
+Không dùng continue-on-error, không tự tạo baseline từ candidate. Có thể tắt
+fault ngẫu nhiên trong CI để tách chất lượng khỏi lỗi upstream. Chi tiết lệnh và
+cách cấu hình gate tại [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md#quality-gate-trong-ci--exercise-73).
+Theo CHECKPOINTS.md, phần giải thích CI đáp ứng lựa chọn thay cho file job.
+
+### Bằng chứng và trạng thái
+
+- [BENCHMARK_REPORT.md](BENCHMARK_REPORT.md): đã điền mục 1–3, phần CP8 còn chờ.
+- Bảy file load_v2_*.json và ba file eval_*.json có cả tại develop/reports và
+  reports ở root; bản copy giữ nguyên byte.
+- [Manifest](reports/cp7/run-manifest.json): thời gian, lệnh, cấu hình và hash KB
+  từng lượt. [Stdout eval cuối](reports/cp7/eval_v2_fixed.txt).
+- [KB trước sửa](reports/cp7/mock_llm-before.py),
+  [metrics](reports/cp7/question-length-metrics.txt).
+- Script điều phối: scripts/run-cp7.py; script điền số liệu: scripts/write-cp7-report.py.
+  Các script không ghi đè JSON đã đo; muốn tiếp tục baseline bị gián đoạn dùng
+  --resume. Muốn đo mới cần lưu trữ riêng các artifact cũ trước, không gộp hai lần đo.
+
+CP7 đã hoàn thành. CP8 (Locust scaling, dashboard, trace và alert) chưa thực hiện;
+không đánh dấu đủ toàn bộ hồ sơ nộp cuối.
+
 ## AI log
 
 ### CP0 — Chuẩn bị môi trường
@@ -1027,3 +1136,27 @@ Tại thời điểm rà soát CP1–CP5, CP6–CP8 chưa hoàn thành; trạng 
   và SUBMISSION.md. Trạng thái thiếu ảnh ở log trước là lịch sử trước lần cập nhật này.
 - **Phạm vi:** hoàn thành hồ sơ CP6 tại workspace; không tự commit/push hoặc
   khẳng định đã nộp LMS. CP7–CP8 vẫn chưa hoàn thành.
+
+### CP7 — Benchmark local, eval, knowledge base và metric
+
+- **Yêu cầu:** tiếp tục CP7 sau khi CP6 đã hoàn thành.
+- **AI đã thực hiện:** đọc CHECKPOINTS/CODE_LAB/README và công cụ gốc, chạy bảy
+  load test 300 request/lượt, eval v1 và v2, thêm hai entry KB theo hai câu sai,
+  restart v2 và eval cuối đạt 23/23 không regression. Đối chiếu nội dung KB với
+  RFC 7519 và tài liệu Kubernetes chính thức, không sửa golden dataset.
+- **Metric và kiểm tra:** thêm Histogram độ dài câu hỏi; kiểm tra HTTP thật
+  count=2, sum=71 và đúng bucket cho 20/51 ký tự; 20 URL lạ chung label unmatched.
+  Metric được thêm sau load/eval nên báo cáo ghi rõ thứ tự và không giả vờ đo lại.
+- **Điều chỉnh script:** WSL không cho copy metadata timestamp bằng copy2 trên
+  NTFS, đổi sang copyfile; port vừa đóng còn TIME_WAIT nên thêm SO_REUSEADDR cho
+  probe và resume giữ nguyên bốn JSON concurrency đã đo. Server log default bị
+  mở lại khi resume; các JSON/stdout load gốc vẫn còn đầy đủ. Đã chuyển log sang append.
+  Lần gọi kiểm tra metric bằng chuỗi CLI bị lỗi quoting trước khi chạy, chuyển
+  thành script riêng; chạy lại kiểm tra metric thành công.
+- **Kết quả:** v1 1/23, v2 21/23, v2 fixed 23/23; concurrency 100 và hai lượt
+  slow 0.03/0.1 FAIL SLO, giữ nguyên trong report. Không bịa, đổi ngưỡng hay chọn
+  lại phép đo để PASS. Script chấm và golden dataset có SHA-256 giữ nguyên.
+- **Hồ sơ:** tạo BENCHMARK_REPORT.md từ template một lần, điền số từ JSON thật;
+  copy byte-identical mười report ra root reports; bổ sung giải thích quality gate CI.
+- **Phân định:** các phép đo và sửa code CP7 do AI thực hiện trên máy người học;
+  chưa ghi nhận người học tự chạy lại CP7. Chưa làm CP8, commit/push hoặc nộp LMS.

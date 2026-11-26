@@ -1,0 +1,216 @@
+{
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu_count": 8,
+  "cpuinfo": ": Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "meminfo": [
+    "MemTotal:        3927700 kB",
+    "MemFree:           70452 kB",
+    "MemAvailable:    2550740 kB"
+  ],
+  "golden_sha256": "22e672344ef72779959f3cf480391cef247b2f8ce86415010ddea9b315e959ec",
+  "model": "mock-llm-small",
+  "mock_error_rate": 0.01,
+  "mock_latency_ms": 120,
+  "mock_jitter_ms": 60,
+  "mock_slow_ms": 1500,
+  "mock_retrieval_ms": 20,
+  "server_workers": 1,
+  "runs": [
+    {
+      "name": "load_v2_c1",
+      "started_at": "2026-11-26T16:48:50.028419+07:00",
+      "finished_at": "2026-11-26T16:50:08.330966+07:00",
+      "exit_code": 0,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "1",
+        "--out",
+        "reports/load_v2_c1.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "load_v2_c10",
+      "started_at": "2026-11-26T16:50:08.342496+07:00",
+      "finished_at": "2026-11-26T16:50:17.232016+07:00",
+      "exit_code": 0,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "10",
+        "--out",
+        "reports/load_v2_c10.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "load_v2_c50",
+      "started_at": "2026-11-26T16:50:17.292860+07:00",
+      "finished_at": "2026-11-26T16:50:22.562822+07:00",
+      "exit_code": 0,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "50",
+        "--out",
+        "reports/load_v2_c50.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "load_v2_c100",
+      "started_at": "2026-11-26T16:50:22.640071+07:00",
+      "finished_at": "2026-11-26T16:50:33.148848+07:00",
+      "exit_code": 1,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "100",
+        "--out",
+        "reports/load_v2_c100.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "load_v2_slow_0",
+      "started_at": "2026-11-26T16:51:47.886518+07:00",
+      "finished_at": "2026-11-26T16:51:51.476700+07:00",
+      "exit_code": 0,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "20",
+        "--out",
+        "reports/load_v2_slow_0.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0"
+    },
+    {
+      "name": "load_v2_slow_0.03",
+      "started_at": "2026-11-26T16:51:52.648890+07:00",
+      "finished_at": "2026-11-26T16:51:59.214916+07:00",
+      "exit_code": 1,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "20",
+        "--out",
+        "reports/load_v2_slow_0.03.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "load_v2_slow_0.1",
+      "started_at": "2026-11-26T16:52:00.324851+07:00",
+      "finished_at": "2026-11-26T16:52:15.071720+07:00",
+      "exit_code": 1,
+      "command": [
+        "load_test.py",
+        "--url",
+        "http://localhost:8002",
+        "--requests",
+        "300",
+        "--concurrency",
+        "20",
+        "--out",
+        "reports/load_v2_slow_0.1.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.1"
+    },
+    {
+      "name": "eval_v1",
+      "started_at": "2026-11-26T16:52:20.797679+07:00",
+      "finished_at": "2026-11-26T16:52:27.310722+07:00",
+      "exit_code": 1,
+      "command": [
+        "eval/run_eval.py",
+        "--url",
+        "http://localhost:8001",
+        "--out",
+        "reports/eval_v1.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v1",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "eval_v2",
+      "started_at": "2026-11-26T16:52:28.750504+07:00",
+      "finished_at": "2026-11-26T16:52:34.596778+07:00",
+      "exit_code": 0,
+      "command": [
+        "eval/run_eval.py",
+        "--url",
+        "http://localhost:8002",
+        "--baseline",
+        "reports/eval_v1.json",
+        "--out",
+        "reports/eval_v2.json"
+      ],
+      "kb_sha256": "e006f6588fb077b3492f6ef0aec0daaa8692e198ad6ed16e8ff290d72a499996",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    },
+    {
+      "name": "eval_v2_fixed",
+      "started_at": "2026-11-26T16:53:18.752464+07:00",
+      "finished_at": "2026-11-26T16:53:57.628743+07:00",
+      "exit_code": 0,
+      "command": [
+        "eval/run_eval.py",
+        "--url",
+        "http://localhost:8002",
+        "--min-accuracy",
+        "1.0",
+        "--baseline",
+        "reports/eval_v2.json",
+        "--out",
+        "reports/eval_v2_fixed.json"
+      ],
+      "kb_sha256": "5268d64fee9b0ac689b387fbec877faf690201398d2d77fb1e362205af3b3053",
+      "agent_version": "v2",
+      "slow_rate": "0.03"
+    }
+  ],
+  "resume": true
+}
