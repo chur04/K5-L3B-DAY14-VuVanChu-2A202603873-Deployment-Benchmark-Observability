@@ -61,8 +61,8 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 
 - [ ] Tên repo đúng mẫu, repo Public, mở link ở cửa sổ ẩn danh không bị 404.
 - [x] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker); đã chạy lại ngày 26/11/2026, đạt 43/43 checks.
-- [ ] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm và mục AI log.
-- [ ] `DEPLOYMENT.md` có URL chạy được: `/health` và `/ready` trả 200, `/ask` không có key trả 401, có key trả 200 (4 lệnh ở CP6).
+- [x] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm và mục AI log.
+- [x] `DEPLOYMENT.md` có URL chạy được: `/health` và `/ready` trả 200, `/ask` không có key trả 401, có key trả 200 (4 lệnh ở CP6); bằng chứng tại reports/cp6/.
 - [ ] `BENCHMARK_REPORT.md` điền đủ; `reports/`, `benchmark-results/` và 7 ảnh trong `screenshots/` có mặt.
 - [ ] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV.
 - [ ] Không có `.env` hay secret trong repo và lịch sử commit (`git log --all --oneline -- '*.env' '.env'` không in gì).
@@ -94,6 +94,21 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 - [x] Giữ các kết quả đo ban đầu; kết quả chạy lại lưu riêng để truy xuất được từng lần.
 
 **Phạm vi xác nhận:** CP1–CP5 tương ứng Part 1, 2, 4, 5, 6 theo lộ trình K5.
-Part 3 thuộc CP6 chưa hoàn thành; CP7–CP8 cũng chưa hoàn thành. Xác nhận này
-chưa có nghĩa toàn bộ hồ sơ đã đủ điều kiện nộp. Các ô về public URL, báo cáo
-benchmark, ảnh và công khai repo ở trên vẫn để chưa đánh dấu.
+Tại thời điểm xác nhận CP1–CP5, Part 3 thuộc CP6 chưa hoàn thành. Cập nhật sau đó:
+agent Part 6 đã deploy Railway, URL public đạt đủ 200/200/401/200; Part 3 và
+DEPLOYMENT.md đã bổ sung. **CP6 đã đủ ba file ảnh và hoàn thành; CP7–CP8 chưa
+hoàn thành.** Các ô về báo cáo benchmark, đủ bảy ảnh và công khai repo vẫn chưa đánh dấu.
+
+## Cập nhật CP6 — 26/11/2026
+
+- URL: https://day14-agent-production-e06a647b.up.railway.app
+- [x] Bốn phép thử public đạt: [bằng chứng](reports/cp6/public-http-results.json).
+- [x] Có DEPLOYMENT.md và câu trả lời Part 3 (Railway/Render, pipeline Cloud Run).
+- [x] Lưu [screenshots/dashboard.png](screenshots/dashboard.png).
+- [x] Lưu [screenshots/running.png](screenshots/running.png).
+- [x] Lưu [screenshots/test.png](screenshots/test.png).
+
+Người học thao tác Railway Dashboard, cung cấp URL, tự chạy lại script public
+và lưu ba ảnh. Trợ lý AI đã mở kiểm tra nội dung cả ba ảnh, kiểm tra HTTP và
+cập nhật hồ sơ. **Xác nhận CP6 hoàn thành trong workspace**; chưa thay thế thao tác
+commit/push và nộp LMS. CP7–CP8 vẫn chưa hoàn thành.

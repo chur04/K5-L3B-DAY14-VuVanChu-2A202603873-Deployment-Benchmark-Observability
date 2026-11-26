@@ -2,7 +2,8 @@
 
 Tài liệu được hoàn thành theo từng checkpoint. Hiện đã hoàn thành **CP1 / Part 1**,
 **CP2 / Part 2**, **CP3 / Part 4 — API Security**, **CP4 / Part 5 — Scaling & Reliability**
-và **CP5 / Part 6 — PASS 12/12**. CP6–CP8 chưa hoàn thành.
+và **CP5 / Part 6 — PASS 12/12**. **CP6 / Part 3 đã hoàn thành: deploy Railway,
+4/4 phép thử public đạt và đủ ba ảnh triển khai**. CP7–CP8 chưa hoàn thành.
 
 ## Part 1 — Localhost vs Production (CP1)
 
@@ -280,6 +281,71 @@ File bằng chứng:
 Đã dừng và xóa container của riêng đợt kiểm tra CP2 bằng `docker compose down`;
 không thêm `-v`, nên named volume được giữ lại. Hai image vẫn có trong Docker để
 chạy lại. Cả hai Dockerfile mẫu và source app Part 2 được giữ nguyên.
+
+## Part 3 — Cloud Deployment (CP6)
+
+### Nền tảng chính và kết quả thực tế
+
+Đã triển khai agent **Part 6** lên Railway, có Redis cùng project/environment.
+Người học tự thao tác Dashboard theo hướng dẫn, xác nhận cả hai service Online
+bằng ảnh trong chat và cung cấp URL public:
+
+**https://day14-agent-production-e06a647b.up.railway.app**
+
+Ngày 26/11/2026, trợ lý AI gọi HTTP thật bằng script đọc key từ .env local:
+
+| Phép thử | HTTP thực tế |
+|---|---:|
+| GET /health | 200 |
+| GET /ready | 200 |
+| POST /ask không có API key | 401 |
+| POST /ask có API key đúng | 200 |
+
+`/ready` của Part 6 kiểm tra Redis thật; kết quả 200 xác nhận kết nối tại thời điểm
+đo. Bằng chứng: [public-http-results.json](reports/cp6/public-http-results.json),
+[output text](reports/cp6/public-http-results.txt). Cấu hình và cách chạy lại tại
+[DEPLOYMENT.md](DEPLOYMENT.md).
+
+### So sánh railway.toml và render.yaml — Exercise 3.1/3.2
+
+| Nội dung | railway.toml trong bài | render.yaml trong bài |
+|---|---|---|
+| Phạm vi | Cấu hình build/deploy một agent service; Redis tạo riêng trong project | Blueprint khai báo cả web service và Redis keyvalue |
+| Build | builder DOCKERFILE, dockerfilePath Dockerfile; Root Directory đặt riêng trên Dashboard | runtime docker, rootDir 06-lab-complete, dockerContext và dockerfilePath trong YAML |
+| Health | healthcheckPath /health, timeout 60 giây | healthCheckPath /health |
+| Secret | Cấp AGENT_API_KEY qua Variables, file TOML không ghi secret | generateValue cho AGENT_API_KEY |
+| Redis | Reference variable từ service Redis trên Dashboard | fromService lấy connectionString của day14-redis |
+| Cấu hình vận hành | Có restart policy ON_FAILURE, tối đa 3 retry trong file legacy | Có plan free và envVars cho môi trường, quota, budget, worker |
+
+**Khác biệt khi triển khai hiện tại:** ảnh Railway của người học và tài liệu
+[Config as Code](https://docs.railway.com/config-as-code) xác nhận service mới không
+được opt-in railway.toml/railway.json legacy. Đã chuyển hướng dẫn sang cấu hình
+Dashboard trực tiếp, dùng Dockerfile của Part 6; giữ file TOML để đáp ứng hợp đồng
+bài lab. Không khẳng định Railway đã áp dụng TOML chỉ vì file tồn tại.
+Render chỉ được so sánh cấu hình; chưa deploy thêm lên Render.
+
+### Pipeline Cloud Run — Exercise 3.3 (đọc cấu hình, không deploy GCP)
+
+1. cloudbuild.yaml cài requirements và chạy pytest; shell mẫu chưa có set -e và còn echo sau pytest, nên chưa bảo đảm lỗi test sẽ chặn pipeline.
+2. Bước build chờ test, tạo Docker image gắn hai tag COMMIT_SHA và latest.
+3. Bước push chờ build và đẩy các tag lên gcr.io/$PROJECT_ID/ai-agent.
+4. Bước deploy chờ push, gọi gcloud run deploy tại asia-southeast1, cấp tài nguyên, env và secret; trigger push main cần cấu hình trên Cloud Build, comment không tự tạo trigger.
+5. service.yaml là manifest triển khai riêng bằng gcloud run services replace, chứa image, scaling, resource, env/secret và probes; pipeline trên không tự apply file này.
+
+Source: [cloudbuild.yaml](03-cloud-deployment/production-cloud-run/cloudbuild.yaml),
+[service.yaml](03-cloud-deployment/production-cloud-run/service.yaml).
+Chưa chạy pipeline hay deploy GCP; nội dung trên là phân tích source.
+
+### Hồ sơ hoàn thành CP6
+
+Đã có DEPLOYMENT.md, kết quả HTTP thật, phần trả lời Part 3 và ba file ảnh người học
+lưu vào repository. AI đã mở từng ảnh để kiểm tra:
+
+- [dashboard.png](screenshots/dashboard.png): agent và Redis Online.
+- [running.png](screenshots/running.png): deployment ACTIVE, Deployment successful và public domain.
+- [test.png](screenshots/test.png): người học đã chạy lại script tại đúng thư mục, đủ 200/200/401/200.
+
+CP6 hoàn thành trong workspace. CP7–CP8 và checklist nộp cuối vẫn chưa hoàn thành.
 
 ## Part 4 — API Security (CP3)
 
@@ -794,8 +860,9 @@ reserve có thể còn được tính trong ngày đó theo hướng thận tr�
 Redis mất dữ liệu có thể làm mất quota/budget; cần persistence/backup phù hợp khi
 vận hành thật. AOF của Compose không thay thế kiểm thử độ bền/khôi phục dữ liệu.
 
-**Chưa hoàn thành CP6:** chưa có URL public, chưa deploy Railway/Render.
-Tiêu chí số 12 của CP5 chỉ xác nhận cấu hình sẵn sàng, không xác nhận cloud đã chạy.
+**Trạng thái tại thời điểm CP5:** chưa có URL public. Sau đó CP6 đã triển khai
+Railway và đạt 4/4 phép thử public; xem mục Part 3 và DEPLOYMENT.md.
+Tiêu chí số 12 của CP5 chỉ kiểm tra cấu hình; bằng chứng cloud được lưu riêng ở CP6.
 
 ## Rà soát lại CP1–CP5 — 26/11/2026
 
@@ -819,7 +886,8 @@ mới được lưu riêng, không ghi đè bằng chứng cũ.
 Các kiểm thử được trợ lý AI thực hiện trên máy người học. Các giới hạn đã nêu
 trong câu trả lời vẫn áp dụng, gồm logging mẫu Part 1, state RAM/budget của Part 4,
 ghi đồng thời session Part 5 và token ước lượng của mock Part 6.
-CP6–CP8 vẫn chưa hoàn thành.
+Tại thời điểm rà soát CP1–CP5, CP6–CP8 chưa hoàn thành; trạng thái CP6 mới nhất
+được cập nhật ở đầu tài liệu và mục Part 3.
 
 ## AI log
 
@@ -929,3 +997,33 @@ CP6–CP8 vẫn chưa hoàn thành.
 - **Phân định thực hiện:** câu xác nhận ghi rõ có AI hỗ trợ; các lệnh chạy lại do
   AI thực hiện theo yêu cầu, không ghi người học đã tự chạy các kiểm thử này.
   Chưa xác nhận hoàn thành CP6–CP8 hoặc đủ toàn bộ điều kiện nộp cuối.
+
+### CP6 — Hướng dẫn Railway và kiểm tra public URL
+
+- **Yêu cầu:** hướng dẫn từng bước CP6; giải thích các thao tác Dashboard, nhập
+  API key và Seal variables; sau đó kiểm tra URL public người học cung cấp.
+- **Người học đã thực hiện:** đăng nhập Railway trên web, tạo Redis và agent,
+  kết nối repo, nhập cấu hình/secret, deploy, tạo domain và cung cấp ảnh Online.
+- **AI đã thực hiện:** đọc yêu cầu CP6 và cấu hình, tra tài liệu Railway chính
+  thức, hướng dẫn thao tác, viết script verify-cp6.py, gọi HTTP thật và bổ sung
+  DEPLOYMENT.md, phần trả lời Part 3 và checklist nộp bài.
+- **Điều chỉnh:** hướng dẫn ban đầu dùng railway.toml chưa phù hợp service mới;
+  khi thấy cảnh báo Dashboard đã kiểm chứng tài liệu deprecated và chuyển sang
+  cấu hình trực tiếp trên Dashboard. Không khẳng định file legacy được áp dụng.
+- **Kiểm tra:** public health 200, ready 200, ask thiếu key 401, đúng key 200;
+  key đọc từ .env local, không in hoặc ghi vào bằng chứng. Script chấm và golden
+  dataset không sửa. Pipeline Cloud Run chỉ đọc/phân tích, không chạy GCP.
+- **Còn lại:** người học cần lưu ba ảnh CP6 vào screenshots; chưa ghi nhận ba
+  file có mặt, chưa đánh dấu toàn bộ CP6 hay CP7–CP8 hoàn thành.
+
+### CP6 — Xác nhận ảnh và hoàn tất checkpoint
+
+- **Yêu cầu:** người học báo đã lưu ảnh và yêu cầu tiếp tục xác nhận.
+- **Người học đã thực hiện:** lưu dashboard.png, running.png, test.png vào
+  screenshots; ảnh test xác nhận tự chạy lại script và đạt bốn mã HTTP đúng.
+- **AI đã kiểm tra:** đọc ba file ảnh thật, đối chiếu Online, deployment ACTIVE,
+  public domain và kết quả 200/200/401/200; không thấy credential trong ảnh.
+- **Cập nhật:** đánh dấu CP6 hoàn thành trong DEPLOYMENT.md, MISSION_ANSWERS.md
+  và SUBMISSION.md. Trạng thái thiếu ảnh ở log trước là lịch sử trước lần cập nhật này.
+- **Phạm vi:** hoàn thành hồ sơ CP6 tại workspace; không tự commit/push hoặc
+  khẳng định đã nộp LMS. CP7–CP8 vẫn chưa hoàn thành.

@@ -2,7 +2,8 @@
 
 CP5 đã hoàn thành: **PASS 12/12 · 43/43 checks passed** trên WSL2 với Redis thật và Docker.
 Output đầy đủ: [readiness-full.txt](../reports/cp5/readiness-full.txt).
-Đây là kết quả kiểm tra local; CP6 vẫn cần deploy thật và ghi public URL.
+Đây là kết quả kiểm tra local; CP6 sau đó đã deploy thật, đạt bốn phép thử public
+và lưu đủ ba ảnh, xem [DEPLOYMENT.md](../DEPLOYMENT.md).
 
 ## Cài đặt và chạy
 
@@ -101,11 +102,16 @@ Bằng chứng nằm trong [reports/cp5](../reports/cp5/).
 
 Railway: đặt Root Directory của service là `06-lab-complete`, dùng Dockerfile tại
 đó, tạo Redis và cấp `REDIS_URL` cùng secret `AGENT_API_KEY` qua platform variables.
+Railway hiện đã deprecated config-as-code legacy cho service mới: không nhập
+đường dẫn railway.toml vào Dashboard, đặt healthcheck /health trực tiếp trong Settings.
+Giữ file TOML trong repo theo hợp đồng lab. Xem cập nhật thực tế ở
+[DEPLOYMENT.md](../DEPLOYMENT.md) và [thông báo Railway](https://docs.railway.com/config-as-code).
 Render: chọn Blueprint path `06-lab-complete/render.yaml` trong repo;
 Blueprint đã chỉ rõ rootDir và Redis nội bộ. Không dùng Redis localhost trên cloud.
 
 Sau deploy cần kiểm tra API thật và ghi `DEPLOYMENT.md`; cấu hình platform và
-PASS local chưa thay thế bằng chứng public URL. Chưa tạo service cloud trong CP5.
+PASS local chưa thay thế bằng chứng public URL. Chưa tạo service cloud trong CP5;
+sau đó CP6 đã deploy, đạt 4/4 phép thử và lưu đủ ảnh theo DEPLOYMENT.md.
 
 ## CP7–CP8 — Benchmark & Observability
 
