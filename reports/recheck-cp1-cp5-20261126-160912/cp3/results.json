@@ -1,0 +1,1208 @@
+{
+  "run_at": "2026-11-26T16:09:44.029017+07:00",
+  "requests": [
+    {
+      "label": "api-key-missing-401",
+      "method": "POST",
+      "url": "http://127.0.0.1:64378/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {},
+      "status": 401,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:44 GMT",
+        "server": "uvicorn",
+        "content-length": "67",
+        "content-type": "application/json"
+      },
+      "response": {
+        "detail": "Missing API key. Include header: X-API-Key: <your-key>"
+      }
+    },
+    {
+      "label": "api-key-wrong-403",
+      "method": "POST",
+      "url": "http://127.0.0.1:64378/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "X-API-Key": "[REDACTED]"
+      },
+      "status": 403,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:44 GMT",
+        "server": "uvicorn",
+        "content-length": "29",
+        "content-type": "application/json"
+      },
+      "response": {
+        "detail": "Invalid API key."
+      }
+    },
+    {
+      "label": "api-key-valid-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64378/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "X-API-Key": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:44 GMT",
+        "server": "uvicorn",
+        "content-length": "132",
+        "content-type": "application/json"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"
+      }
+    },
+    {
+      "label": "jwt-missing-401",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {},
+      "status": 401,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "76",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Authentication required. Include: Authorization: Bearer <token>"
+      }
+    },
+    {
+      "label": "jwt-invalid-403",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 403,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "27",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Invalid token."
+      }
+    },
+    {
+      "label": "jwt-expired-401",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 401,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "47",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Token expired. Please login again."
+      }
+    },
+    {
+      "label": "login-invalid-401",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/auth/token",
+      "request_body": {
+        "username": "student",
+        "password": "[REDACTED]"
+      },
+      "request_headers": {},
+      "status": 401,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "32",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Invalid credentials"
+      }
+    },
+    {
+      "label": "student-login-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/auth/token",
+      "request_body": {
+        "username": "student",
+        "password": "[REDACTED]"
+      },
+      "request_headers": {},
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "307",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "access_token": "[REDACTED]",
+        "token_type": "bearer",
+        "expires_in_minutes": 60,
+        "hint": "[REDACTED]"
+      }
+    },
+    {
+      "label": "student-admin-forbidden-403",
+      "method": "GET",
+      "url": "http://127.0.0.1:64388/admin/stats",
+      "request_body": null,
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 403,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "23",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Admin only"
+      }
+    },
+    {
+      "label": "student-burst-01-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 9,
+          "budget_remaining_usd": 1.9e-05
+        }
+      }
+    },
+    {
+      "label": "student-burst-02-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 8,
+          "budget_remaining_usd": 3.8e-05
+        }
+      }
+    },
+    {
+      "label": "student-burst-03-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 7,
+          "budget_remaining_usd": 5.7e-05
+        }
+      }
+    },
+    {
+      "label": "student-burst-04-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 6,
+          "budget_remaining_usd": 7.6e-05
+        }
+      }
+    },
+    {
+      "label": "student-burst-05-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 5,
+          "budget_remaining_usd": 9.4e-05
+        }
+      }
+    },
+    {
+      "label": "student-burst-06-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:46 GMT",
+        "server": "uvicorn",
+        "content-length": "197",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 4,
+          "budget_remaining_usd": 0.000113
+        }
+      }
+    },
+    {
+      "label": "student-burst-07-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "197",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 3,
+          "budget_remaining_usd": 0.000132
+        }
+      }
+    },
+    {
+      "label": "student-burst-08-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "197",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 2,
+          "budget_remaining_usd": 0.000151
+        }
+      }
+    },
+    {
+      "label": "student-burst-09-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 1,
+          "budget_remaining_usd": 0.00017
+        }
+      }
+    },
+    {
+      "label": "student-burst-10-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "197",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 0,
+          "budget_remaining_usd": 0.000189
+        }
+      }
+    },
+    {
+      "label": "student-burst-11-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-12-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-13-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-14-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-15-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-16-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-17-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-18-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-19-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-burst-20-429",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 429,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684248",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "label": "student-usage-200",
+      "method": "GET",
+      "url": "http://127.0.0.1:64388/me/usage",
+      "request_body": null,
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "184",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "user_id": "student",
+        "date": "2026-11-26",
+        "requests": 10,
+        "input_tokens": 60,
+        "output_tokens": 300,
+        "cost_usd": 0.000189,
+        "budget_usd": 1.0,
+        "budget_remaining_usd": 0.999811,
+        "budget_used_pct": 0.0
+      }
+    },
+    {
+      "label": "teacher-login-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/auth/token",
+      "request_body": {
+        "username": "teacher",
+        "password": "[REDACTED]"
+      },
+      "request_headers": {},
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "308",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "access_token": "[REDACTED]",
+        "token_type": "bearer",
+        "expires_in_minutes": 60,
+        "hint": "[REDACTED]"
+      }
+    },
+    {
+      "label": "teacher-ask-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64388/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "197",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 99,
+          "budget_remaining_usd": 1.9e-05
+        }
+      }
+    },
+    {
+      "label": "teacher-stats-200",
+      "method": "GET",
+      "url": "http://127.0.0.1:64388/admin/stats",
+      "request_body": null,
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:47 GMT",
+        "server": "uvicorn",
+        "content-length": "104",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "total_users": "N/A (in-memory demo)",
+        "global_cost_usd": 0.00020789999999999998,
+        "global_budget_usd": 10.0
+      }
+    },
+    {
+      "label": "user-budget-login-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64457/auth/token",
+      "request_body": {
+        "username": "student",
+        "password": "[REDACTED]"
+      },
+      "request_headers": {},
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:49 GMT",
+        "server": "uvicorn",
+        "content-length": "307",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "access_token": "[REDACTED]",
+        "token_type": "bearer",
+        "expires_in_minutes": 60,
+        "hint": "[REDACTED]"
+      }
+    },
+    {
+      "label": "user-budget-first-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64457/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:49 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 9,
+          "budget_remaining_usd": 1.9e-05
+        }
+      }
+    },
+    {
+      "label": "user-budget-exhausted-402",
+      "method": "POST",
+      "url": "http://127.0.0.1:64457/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 402,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:49 GMT",
+        "server": "uvicorn",
+        "content-length": "109",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": {
+          "error": "Daily budget exceeded",
+          "used_usd": 1.9e-05,
+          "budget_usd": 1e-06,
+          "resets_at": "midnight UTC"
+        }
+      }
+    },
+    {
+      "label": "global-budget-login-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64483/auth/token",
+      "request_body": {
+        "username": "student",
+        "password": "[REDACTED]"
+      },
+      "request_headers": {},
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:50 GMT",
+        "server": "uvicorn",
+        "content-length": "307",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "access_token": "[REDACTED]",
+        "token_type": "bearer",
+        "expires_in_minutes": 60,
+        "hint": "[REDACTED]"
+      }
+    },
+    {
+      "label": "global-budget-first-200",
+      "method": "POST",
+      "url": "http://127.0.0.1:64483/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 200,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:50 GMT",
+        "server": "uvicorn",
+        "content-length": "196",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "question": "What is Docker?",
+        "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+        "usage": {
+          "requests_remaining": 9,
+          "budget_remaining_usd": 1.9e-05
+        }
+      }
+    },
+    {
+      "label": "global-budget-exhausted-503",
+      "method": "POST",
+      "url": "http://127.0.0.1:64483/ask",
+      "request_body": {
+        "question": "What is Docker?"
+      },
+      "request_headers": {
+        "Authorization": "[REDACTED]"
+      },
+      "status": 503,
+      "response_headers": {
+        "date": "Thu, 26 Nov 2026 09:09:50 GMT",
+        "server": "uvicorn",
+        "content-length": "86",
+        "content-type": "application/json",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin"
+      },
+      "response": {
+        "detail": "Service temporarily unavailable due to budget limits. Try again tomorrow."
+      }
+    }
+  ],
+  "rate_limit": {
+    "window_seconds": 60,
+    "requests": 20,
+    "statuses": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      200,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429,
+      429
+    ],
+    "successful": 10,
+    "limited": 10
+  },
+  "sample_source_modified": false,
+  "budget_experiments": {
+    "test_only_budget_usd": 1e-06,
+    "per_user_status": 402,
+    "global_status": 503
+  },
+  "passed": true
+}

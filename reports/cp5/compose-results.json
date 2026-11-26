@@ -1,0 +1,29 @@
+{
+  "port": 63618,
+  "project": "k5-day14-final",
+  "checks": {
+    "/health": 200,
+    "/ready": 200,
+    "missing_key": 401,
+    "authorized": {
+      "status": 200,
+      "body": {
+        "question": "What is deployment?",
+        "answer": "Deployment là quá trình đưa code từ máy bạn lên server để người khác dùng được.",
+        "usage": {
+          "input_tokens": 5,
+          "output_tokens": 20,
+          "cost_usd": 1.275e-05
+        }
+      }
+    },
+    "non_root_uid": "999",
+    "pid1": "/opt/venv/bin/python /opt/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 63618 --workers 2 --timeout-graceful-shutdown 8 --no-access-log",
+    "redis_down_/health": 200,
+    "redis_down_/ready": 503,
+    "redis_down_ask": 503,
+    "redis_recovery": 200
+  },
+  "image_bytes": 191820227,
+  "passed": true
+}

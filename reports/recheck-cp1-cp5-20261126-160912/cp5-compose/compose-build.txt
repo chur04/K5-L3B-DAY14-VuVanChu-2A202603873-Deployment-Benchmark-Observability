@@ -1,0 +1,74 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 524B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B done
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 332B done
+#6 DONE 0.0s
+
+#7 [runtime 3/6] WORKDIR /app
+#7 CACHED
+
+#8 [builder 3/5] RUN python -m venv /opt/venv
+#8 CACHED
+
+#9 [runtime 2/6] RUN groupadd --system agent && useradd --system --gid agent --home-dir /app agent
+#9 CACHED
+
+#10 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#10 CACHED
+
+#11 [builder 4/5] COPY requirements.txt .
+#11 CACHED
+
+#12 [builder 5/5] RUN /opt/venv/bin/pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
+#12 CACHED
+
+#13 [builder 2/5] WORKDIR /build
+#13 CACHED
+
+#14 [runtime 5/6] COPY --chown=agent:agent app/ ./app/
+#14 CACHED
+
+#15 [runtime 6/6] COPY --chown=agent:agent utils/ ./utils/
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 writing image sha256:7742e4901714dfc1f5db8f2ed50cf17304835a2cee3af6587806fa827e67978d done
+#16 naming to docker.io/library/k5-day14-final-agent done
+#16 DONE 0.0s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ agent  Built
+ Network k5-day14-final_default  Creating
+ Network k5-day14-final_default  Created
+ Container k5-day14-final-redis-1  Creating
+ Container k5-day14-final-redis-1  Created
+ Container k5-day14-final-agent-1  Creating
+ Container k5-day14-final-agent-1  Created
+ Container k5-day14-final-redis-1  Starting
+ Container k5-day14-final-redis-1  Started
+ Container k5-day14-final-redis-1  Waiting
+ Container k5-day14-final-redis-1  Healthy
+ Container k5-day14-final-agent-1  Starting
+ Container k5-day14-final-agent-1  Started
+ Container k5-day14-final-agent-1  Waiting
+ Container k5-day14-final-redis-1  Waiting
+ Container k5-day14-final-redis-1  Healthy
+ Container k5-day14-final-agent-1  Healthy

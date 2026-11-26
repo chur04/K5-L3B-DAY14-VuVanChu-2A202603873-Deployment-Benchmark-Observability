@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 08:28:37 GMT
+server: uvicorn
+content-length: 104
+content-type: application/json
+vary: Origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+
+{"total_users":"N/A (in-memory demo)","global_cost_usd":0.00020789999999999998,"global_budget_usd":10.0}

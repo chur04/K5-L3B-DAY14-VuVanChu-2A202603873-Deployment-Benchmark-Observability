@@ -60,10 +60,40 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 ## Tự kiểm tra trước khi nộp
 
 - [ ] Tên repo đúng mẫu, repo Public, mở link ở cửa sổ ẩn danh không bị 404.
-- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker).
+- [x] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker); đã chạy lại ngày 26/11/2026, đạt 43/43 checks.
 - [ ] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm và mục AI log.
 - [ ] `DEPLOYMENT.md` có URL chạy được: `/health` và `/ready` trả 200, `/ask` không có key trả 401, có key trả 200 (4 lệnh ở CP6).
 - [ ] `BENCHMARK_REPORT.md` điền đủ; `reports/`, `benchmark-results/` và 7 ảnh trong `screenshots/` có mặt.
 - [ ] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV.
 - [ ] Không có `.env` hay secret trong repo và lịch sử commit (`git log --all --oneline -- '*.env' '.env'` không in gì).
 - [ ] Không có email, số điện thoại trong bài.
+
+## Xác nhận đã rà soát CP1–CP5
+
+**Ngày kiểm tra lại: 26/11/2026 (GMT+7).**
+
+> Tôi xác nhận nội dung CP1–CP5 và các câu trả lời tương ứng trong
+> `MISSION_ANSWERS.md` đã được rà soát kỹ với sự hỗ trợ của AI, đối chiếu với
+> yêu cầu bài lab, source code và kết quả kiểm thử thực tế trên máy của tôi.
+> Các số đo được dẫn từ file bằng chứng; những giới hạn của code mẫu được
+> ghi rõ trong câu trả lời. Các lệnh kiểm thử trong lần rà soát này do trợ lý
+> AI thực hiện theo yêu cầu của tôi; chi tiết được ghi trong AI log.
+
+| Checkpoint | Nội dung đã kiểm tra lại | Kết quả và bằng chứng |
+|---|---|---|
+| CP1 — Part 1 | Các anti-pattern, cách gọi query/JSON, bảng develop/production, health/readiness và shutdown | Đúng kỳ vọng: develop 404/404/200/422; production 200/200/200/422 và SIGTERM exit 0. [HTTP results](reports/recheck-cp1-cp5-20261126-160912/cp1/http-results.json). |
+| CP2 — Part 2 | Bốn câu trả lời Dockerfile, image size, multi-stage, non-root, sơ đồ stack và HTTP qua Nginx | Image giữ nguyên ID và size: develop 1154.312 MB, advanced 162.882 MB, giảm 85.889%; 2 replica healthy và HTTP 200. [Kết quả](reports/recheck-cp1-cp5-20261126-160912/cp2/results.json). |
+| CP3 — Part 4 | API key, JWT, phân quyền, rate limit và cost guard | 39 phép thử HTTP đạt kỳ vọng; burst 10 × 200 + 10 × 429; ngân sách user/global chặn bằng 402/503. [Kết quả](reports/recheck-cp1-cp5-20261126-160912/cp3/results.json). |
+| CP4 — Part 5 | Health/readiness, SIGTERM khi đang có request, 3 replica, session Redis và failover | Request đang chạy trả 200, exit 0; sau dừng 1 agent history vẫn đủ 12 message; Redis down cho health 200/ready 503 và phục hồi thành công. [Local](reports/recheck-cp1-cp5-20261126-160912/cp4-local/local-results.json), [stack](reports/recheck-cp1-cp5-20261126-160912/cp4-stack/stack-results.json). |
+| CP5 — Part 6 | Bộ chấm đầy đủ có Docker, kiểm thử đồng thời và Compose thực tế | PASS 12/12, 43/43 checks; 6 integration tests đạt; Compose kiểm tra auth, non-root, PORT và Redis outage/recovery thành công. [Bộ chấm](reports/recheck-cp1-cp5-20261126-160912/cp5-readiness.txt), [tests](reports/recheck-cp1-cp5-20261126-160912/cp5-controls.txt), [Compose](reports/recheck-cp1-cp5-20261126-160912/cp5-compose/compose-results.json). |
+
+- [x] Đối chiếu câu trả lời CP1–CP5 với CHECKPOINTS.md, RUBRIC.md và code thực tế.
+- [x] Chạy lại đủ các kiểm tra CP1–CP5; [8 bước kiểm tra đều exit 0](reports/recheck-cp1-cp5-20261126-160912/summary.json).
+- [x] Kiểm tra 74 liên kết của MISSION_ANSWERS.md tại thời điểm rà soát: không thiếu file.
+- [x] SHA-256 script chấm và golden dataset không đổi; file .env Part 6 không được Git theo dõi; secret Part 6 không xuất hiện trong bằng chứng chạy lại. [Đối chiếu](reports/recheck-cp1-cp5-20261126-160912/document-audit.json).
+- [x] Giữ các kết quả đo ban đầu; kết quả chạy lại lưu riêng để truy xuất được từng lần.
+
+**Phạm vi xác nhận:** CP1–CP5 tương ứng Part 1, 2, 4, 5, 6 theo lộ trình K5.
+Part 3 thuộc CP6 chưa hoàn thành; CP7–CP8 cũng chưa hoàn thành. Xác nhận này
+chưa có nghĩa toàn bộ hồ sơ đã đủ điều kiện nộp. Các ô về public URL, báo cáo
+benchmark, ảnh và công khai repo ở trên vẫn để chưa đánh dấu.

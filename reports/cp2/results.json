@@ -1,0 +1,229 @@
+{
+  "run_at": "2026-11-26T15:23:14.062890+07:00",
+  "images": {
+    "develop": {
+      "id": "sha256:6a2782c08ffa606084722eaca887afd0f6212ded30a742aae6ad59bd7118844e",
+      "size_bytes": 1154311927,
+      "size_mb": 1154.312,
+      "user": "",
+      "cmd": [
+        "python",
+        "app.py"
+      ],
+      "layers": 13
+    },
+    "advanced": {
+      "id": "sha256:ac5ed2ac94b5b707f4a503c99accb59ebdbeba49a1dfe225f43463d72a1e07db",
+      "size_bytes": 162882434,
+      "size_mb": 162.882,
+      "user": "appuser",
+      "cmd": [
+        "uvicorn",
+        "main:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--workers",
+        "2"
+      ],
+      "layers": 11,
+      "runtime_identity": "uid=999(appuser) gid=999(appuser) groups=999(appuser)",
+      "runtime_tools": {
+        "gcc": null,
+        "pip": "/usr/local/bin/pip",
+        "uvicorn": "/home/appuser/.local/bin/uvicorn"
+      }
+    }
+  },
+  "standalone": {
+    "develop": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:51650/health",
+        "body": null,
+        "status": 200,
+        "http_version": "HTTP/1.1",
+        "headers": {
+          "date": "Thu, 26 Nov 2026 08:23:15 GMT",
+          "server": "uvicorn",
+          "content-length": "53",
+          "content-type": "application/json"
+        },
+        "response": {
+          "status": "ok",
+          "uptime_seconds": 0.6,
+          "container": true
+        }
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:51650/ask?question=What%20is%20Docker?",
+        "body": null,
+        "status": 200,
+        "http_version": "HTTP/1.1",
+        "headers": {
+          "date": "Thu, 26 Nov 2026 08:23:15 GMT",
+          "server": "uvicorn",
+          "content-length": "103",
+          "content-type": "application/json"
+        },
+        "response": {
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:51682/health",
+        "body": null,
+        "status": 200,
+        "http_version": "HTTP/1.1",
+        "headers": {
+          "date": "Thu, 26 Nov 2026 08:23:18 GMT",
+          "server": "uvicorn",
+          "content-length": "95",
+          "content-type": "application/json"
+        },
+        "response": {
+          "status": "ok",
+          "uptime_seconds": 0.7,
+          "version": "2.0.0",
+          "timestamp": "2026-11-26T08:23:18.604124"
+        }
+      },
+      {
+        "method": "POST",
+        "url": "http://127.0.0.1:51682/ask",
+        "body": {
+          "question": "What is Docker?"
+        },
+        "status": 200,
+        "http_version": "HTTP/1.1",
+        "headers": {
+          "date": "Thu, 26 Nov 2026 08:23:18 GMT",
+          "server": "uvicorn",
+          "content-length": "103",
+          "content-type": "application/json"
+        },
+        "response": {
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"
+        }
+      },
+      {
+        "method": "GET",
+        "url": "http://127.0.0.1:51682/ready",
+        "body": null,
+        "status": 200,
+        "http_version": "HTTP/1.1",
+        "headers": {
+          "date": "Thu, 26 Nov 2026 08:23:19 GMT",
+          "server": "uvicorn",
+          "content-length": "14",
+          "content-type": "application/json"
+        },
+        "response": {
+          "ready": true
+        }
+      }
+    ]
+  },
+  "size_reduction_percent": 85.889,
+  "nginx": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1/health",
+      "body": null,
+      "status": 200,
+      "http_version": "HTTP/1.1",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 26 Nov 2026 08:23:38 GMT",
+        "content-type": "application/json",
+        "content-length": "95",
+        "connection": "keep-alive",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "1; mode=block"
+      },
+      "response": {
+        "status": "ok",
+        "uptime_seconds": 4.8,
+        "version": "2.0.0",
+        "timestamp": "2026-11-26T08:23:38.325233"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1/ready",
+      "body": null,
+      "status": 200,
+      "http_version": "HTTP/1.1",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 26 Nov 2026 08:23:38 GMT",
+        "content-type": "application/json",
+        "content-length": "14",
+        "connection": "keep-alive",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "1; mode=block"
+      },
+      "response": {
+        "ready": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1/ask",
+      "body": {
+        "question": "Explain microservices"
+      },
+      "status": 200,
+      "http_version": "HTTP/1.1",
+      "headers": {
+        "server": "nginx",
+        "date": "Thu, 26 Nov 2026 08:23:38 GMT",
+        "content-type": "application/json",
+        "content-length": "95",
+        "connection": "keep-alive",
+        "x-frame-options": "DENY",
+        "x-content-type-options": "nosniff",
+        "x-xss-protection": "1; mode=block"
+      },
+      "response": {
+        "answer": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."
+      }
+    }
+  ],
+  "redis_ping": "PONG",
+  "agent_replicas": 2,
+  "container_states": [
+    {
+      "name": "/k5-day14-docker-agent-1",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/k5-day14-docker-agent-2",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/k5-day14-docker-nginx-1",
+      "status": "running",
+      "health": "not-configured"
+    },
+    {
+      "name": "/k5-day14-docker-qdrant-1",
+      "status": "running",
+      "health": "healthy"
+    },
+    {
+      "name": "/k5-day14-docker-redis-1",
+      "status": "running",
+      "health": "healthy"
+    }
+  ]
+}

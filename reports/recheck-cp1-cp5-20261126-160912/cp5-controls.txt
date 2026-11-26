@@ -1,0 +1,19 @@
+test_rate_limit_is_atomic_and_hides_key (test_controls.AdmissionTests.test_rate_limit_is_atomic_and_hides_key) ... ok
+test_settlement_and_failure_refund (test_controls.AdmissionTests.test_settlement_and_failure_refund) ... ok
+test_shared_budget_is_atomic (test_controls.AdmissionTests.test_shared_budget_is_atomic) ... ok
+test_invalid_input_and_credentials (test_controls.HttpTests.test_invalid_input_and_credentials) ... {"ts": "2026-11-26T09:10:52.828736+00:00", "level": "INFO", "event": "http_request", "request_id": "94d3c13070d446b596b7b765470141f4", "method": "POST", "route": "/ask", "status": 401, "ms": 1.17}
+{"ts": "2026-11-26T09:10:52.828736+00:00", "level": "INFO", "event": "http_request", "request_id": "7537fecf91f94c3e8fb41ccdf617ce7c", "method": "POST", "route": "/ask", "status": 401, "ms": 0.88}
+{"ts": "2026-11-26T09:10:52.837210+00:00", "level": "INFO", "event": "http_request", "request_id": "3f43a8e8ccc54bb892cda3a9e906b1e8", "method": "POST", "route": "/ask", "status": 422, "ms": 3.04}
+{"ts": "2026-11-26T09:10:52.842869+00:00", "level": "INFO", "event": "http_request", "request_id": "dc6713bd8e1c4fa4bd604945737d02e3", "method": "POST", "route": "/ask", "status": 422, "ms": 1.89}
+{"ts": "2026-11-26T09:10:52.842869+00:00", "level": "INFO", "event": "http_request", "request_id": "ab5fe9698ad046fbb062184f56198d6a", "method": "POST", "route": "/ask", "status": 422, "ms": 1.14}
+{"ts": "2026-11-26T09:10:52.849038+00:00", "level": "INFO", "event": "http_request", "request_id": "42e321413f6c4f11beb8c410997e8f2f", "method": "POST", "route": "/ask", "status": 422, "ms": 0.52}
+ok
+test_json_log_escapes_quotes_and_newlines (test_controls.HttpTests.test_json_log_escapes_quotes_and_newlines) ... ok
+test_redis_failure_blocks_llm (test_controls.HttpTests.test_redis_failure_blocks_llm) ... {"ts": "2026-11-26T09:10:52.853775+00:00", "level": "WARNING", "event": "redis_unavailable", "error_type": "ConnectionError"}
+{"ts": "2026-11-26T09:10:52.853775+00:00", "level": "INFO", "event": "http_request", "request_id": "a6b198b02d65422e90b81549cc4479b4", "method": "POST", "route": "/ask", "status": 503, "ms": 1.87}
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.092s
+
+OK

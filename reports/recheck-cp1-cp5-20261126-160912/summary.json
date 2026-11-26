@@ -1,0 +1,40 @@
+{
+  "started_at": "2026-11-26T16:09:12.939639+07:00",
+  "performed_by": "AI assistant on the user's workspace",
+  "checks": [
+    {
+      "name": "cp1",
+      "exit_code": 0
+    },
+    {
+      "name": "cp2",
+      "exit_code": 0
+    },
+    {
+      "name": "cp3",
+      "exit_code": 0
+    },
+    {
+      "name": "cp4-local",
+      "exit_code": 0
+    },
+    {
+      "name": "cp4-stack",
+      "exit_code": 0
+    },
+    {
+      "name": "cp5-readiness",
+      "exit_code": 0
+    },
+    {
+      "name": "cp5-controls",
+      "exit_code": 0
+    },
+    {
+      "name": "cp5-compose",
+      "exit_code": 0
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-11-26T16:11:16.956239+07:00"
+}

@@ -1,0 +1,11 @@
+INFO:     Started server process [3840]
+INFO:     Waiting for application startup.
+INFO:app:Security layer initialized
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:52740 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52741 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52749 - "POST /auth/token HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=1 cost=$0.0000/1.0
+INFO:     127.0.0.1:52750 - "POST /ask HTTP/1.1" 200 OK
+CRITICAL:cost_guard:GLOBAL BUDGET EXCEEDED: $0.0000
+INFO:     127.0.0.1:52751 - "POST /ask HTTP/1.1" 503 Service Unavailable

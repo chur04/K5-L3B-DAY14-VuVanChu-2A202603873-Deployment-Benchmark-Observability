@@ -1,0 +1,10 @@
+INFO:     Started server process [18416]
+INFO:     Waiting for application startup.
+INFO:app:Security layer initialized
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64457 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64458 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64478 - "POST /auth/token HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=1 cost=$0.0000/1e-06
+INFO:     127.0.0.1:64479 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64482 - "POST /ask HTTP/1.1" 402 Payment Required

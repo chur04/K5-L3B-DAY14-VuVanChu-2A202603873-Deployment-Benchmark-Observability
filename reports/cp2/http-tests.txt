@@ -1,0 +1,83 @@
+GET http://127.0.0.1:51650/health
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 08:23:15 GMT
+server: uvicorn
+content-length: 53
+content-type: application/json
+
+{"status": "ok", "uptime_seconds": 0.6, "container": true}
+
+POST http://127.0.0.1:51650/ask?question=What%20is%20Docker?
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 08:23:15 GMT
+server: uvicorn
+content-length: 103
+content-type: application/json
+
+{"answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"}
+
+GET http://127.0.0.1:51682/health
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 08:23:18 GMT
+server: uvicorn
+content-length: 95
+content-type: application/json
+
+{"status": "ok", "uptime_seconds": 0.7, "version": "2.0.0", "timestamp": "2026-11-26T08:23:18.604124"}
+
+POST http://127.0.0.1:51682/ask
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 08:23:18 GMT
+server: uvicorn
+content-length: 103
+content-type: application/json
+
+{"answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"}
+
+GET http://127.0.0.1:51682/ready
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 08:23:19 GMT
+server: uvicorn
+content-length: 14
+content-type: application/json
+
+{"ready": true}
+
+GET http://127.0.0.1/health
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 08:23:38 GMT
+content-type: application/json
+content-length: 95
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"status": "ok", "uptime_seconds": 4.8, "version": "2.0.0", "timestamp": "2026-11-26T08:23:38.325233"}
+
+GET http://127.0.0.1/ready
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 08:23:38 GMT
+content-type: application/json
+content-length: 14
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"ready": true}
+
+POST http://127.0.0.1/ask
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 08:23:38 GMT
+content-type: application/json
+content-length: 95
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"answer": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}

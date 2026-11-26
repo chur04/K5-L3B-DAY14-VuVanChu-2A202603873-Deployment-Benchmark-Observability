@@ -1,0 +1,146 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:2 char:1
++ docker build --progress plain -f 02-docker/develop/Dockerfile -t my-a ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.36kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 486B done
+#3 DONE 0.1s
+
+#4 [1/7] FROM docker.io/library/python:3.11
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 2.61kB 0.0s done
+#5 DONE 0.3s
+
+#4 [1/7] FROM docker.io/library/python:3.11
+#4 DONE 0.5s
+
+#6 [2/7] WORKDIR /app
+#6 DONE 4.5s
+
+#7 [3/7] COPY 02-docker/develop/requirements.txt .
+#7 DONE 0.2s
+
+#8 [4/7] RUN pip install --no-cache-dir -r requirements.txt
+#8 2.612 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#8 3.465   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#8 3.649 Collecting uvicorn==0.30.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 3.701   Downloading uvicorn-0.30.0-py3-none-any.whl.metadata (6.3 kB)
+#8 3.894 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 3.944   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#8 4.556 Collecting pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4 (from fastapi==0.115.0->-r 
+requirements.txt (line 1))
+#8 4.681   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 4.978      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 470.1 kB/s eta 0:00:00
+#8 5.131 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#8 5.221   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 5.378 Collecting click>=7.0 (from uvicorn==0.30.0->uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 5.491   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 5.599 Collecting h11>=0.8 (from uvicorn==0.30.0->uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 5.679   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 6.072 Collecting httptools>=0.5.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 6.126   Downloading 
+httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#8 6.224 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 6.314   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#8 6.504 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 6.606   Downloading 
+pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#8 6.720 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 6.782   Downloading 
+uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#8 7.283 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 7.420   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#8 8.377 Collecting websockets>=10.4 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#8 8.444   Downloading 
+websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#8 8.665 Collecting annotated-types>=0.6.0 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 8.768   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 11.92 Collecting pydantic-core==2.50.5 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 12.04   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 
+kB)
+#8 12.11 Collecting typing-inspection>=0.4.4 (from 
+pydantic!=1.8,!=1.8.1,!=2.0.0,!=2.0.1,!=2.1.0,<3.0.0,>=1.7.4->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 12.18   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 12.30 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#8 12.39   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 12.47 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt 
+(line 1))
+#8 12.53   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#8 12.62 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#8 12.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.6/94.6 kB 1.1 MB/s eta 0:00:00
+#8 12.76 Downloading uvicorn-0.30.0-py3-none-any.whl (62 kB)
+#8 12.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 7.8 MB/s eta 0:00:00
+#8 12.86 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 14.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 69.0 kB/s eta 0:00:00
+#8 14.79 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 15.01 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 
+kB)
+#8 15.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 846.0 kB/s eta 0:00:00
+#8 15.68 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 16.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 667.0 kB/s eta 0:00:00
+#8 16.43 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 28.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 187.8 kB/s eta 0:00:00
+#8 28.48 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 28.75 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl 
+(828 kB)
+#8 34.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 139.2 kB/s eta 0:00:00
+#8 34.81 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#8 35.01    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.5/71.5 kB 367.5 kB/s eta 0:00:00
+#8 35.14 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 35.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 362.5 kB/s eta 0:00:00
+#8 35.35 Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl 
+(4.0 MB)
+#8 49.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 275.9 kB/s eta 0:00:00
+#8 49.81 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 51.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 391.4 kB/s eta 0:00:00
+#8 51.08 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 
+kB)
+#8 51.86    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 300.4 kB/s eta 0:00:00
+#8 51.92 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 52.02 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 52.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 387.8 kB/s eta 0:00:00
+#8 52.43 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 52.52 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 52.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 583.8 kB/s eta 0:00:00
+#8 52.84 Installing collected packages: websockets, uvloop, typing-extensions, pyyaml, python-dotenv, idna, httptools, 
+h11, click, annotated-types, uvicorn, typing-inspection, pydantic-core, anyio, watchfiles, starlette, pydantic, fastapi
+#8 54.15 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.0 h11-0.16.0 
+httptools-0.9.0 idna-3.20 pydantic-2.14.4 pydantic-core-2.50.5 python-dotenv-1.2.4 pyyaml-6.0.4 starlette-0.38.6 
+typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.30.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#8 54.15 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the 
+system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 54.86 
+#8 54.86 [notice] A new release of pip is available: 24.0 -> 26.3
+#8 54.86 [notice] To update, run: pip install --upgrade pip
+#8 DONE 55.3s
+
+#9 [5/7] COPY 02-docker/develop/app.py .
+#9 DONE 0.0s
+
+#10 [6/7] RUN mkdir -p utils
+#10 DONE 0.2s
+
+#11 [7/7] COPY utils/mock_llm.py utils/
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 writing image sha256:6a2782c08ffa606084722eaca887afd0f6212ded30a742aae6ad59bd7118844e done
+#12 naming to docker.io/library/my-agent:develop done
+#12 DONE 0.5s

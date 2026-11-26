@@ -1,31 +1,53 @@
 # Part 6 — Final Project: Production-ready AI Agent
 
-Bạn tự xây một AI agent đủ chuẩn production từ **bản khung** trong thư mục này, kết hợp mọi thứ đã học ở Part 1–5.
-Mọi file đều đã có sẵn, phần việc của bạn nằm ở các chỗ ghi `TODO`. Bản khung chạy được nhưng **chưa đạt tiêu chí nào**.
+CP5 đã hoàn thành: **PASS 12/12 · 43/43 checks passed** trên WSL2 với Redis thật và Docker.
+Output đầy đủ: [readiness-full.txt](../reports/cp5/readiness-full.txt).
+Đây là kết quả kiểm tra local; CP6 vẫn cần deploy thật và ghi public URL.
 
-Bài chỉ được tính hoàn thành khi script chấm báo **`PASS 12/12`**:
+## Cài đặt và chạy
 
-```bash
-pip install -r requirements.txt
-python check_production_ready.py
+Từ thư mục `06-lab-complete/`, cài `requirements.txt` vào venv và chuẩn bị
+`.env` từ `.env.example` nếu chưa có. Điền `AGENT_API_KEY` ngẫu nhiên của riêng bạn;
+không commit `.env`. Máy hiện tại đã có file local này.
+
+```powershell
+docker compose -p k5-day14-final up -d --build --wait
+curl.exe -i http://localhost:8000/health
+curl.exe -i http://localhost:8000/ready
 ```
 
----
+Gọi `POST /ask` với JSON `{"question":"What is deployment?"}`,
+header `Content-Type: application/json` và `X-API-Key` bằng key trong file local.
+Thiếu/sai key nhận 401. Muốn chạy ngoài Docker, bật Redis và chạy
+`python -m uvicorn app.main:app --workers 2` từ thư mục Part 6.
+Trên Windows dùng WSL2 để kiểm tra SIGTERM đúng chuẩn Linux.
 
-## Checklist Deliverable
+Dừng stack bằng `docker compose -p k5-day14-final down`.
+Redis Compose dùng AOF và named volume, không publish cổng ra host.
+Chỉ thêm `-v` nếu muốn xóa dữ liệu lab của stack này.
+Có thể đổi cổng bằng biến `PORT`; Docker healthcheck cũng đọc biến này.
 
-- [ ] Dockerfile (multi-stage, < 500 MB)
-- [ ] docker-compose.yml (agent + redis)
-- [ ] .dockerignore
-- [ ] Health check endpoint (`GET /health`)
-- [ ] Readiness endpoint (`GET /ready`)
-- [ ] API Key authentication
-- [ ] Rate limiting
-- [ ] Cost guard
-- [ ] Config từ environment variables
-- [ ] Structured logging
-- [ ] Graceful shutdown
-- [ ] Public URL ready (Railway / Render config)
+## Cách triển khai các tiêu chí
+
+- `config.py`: env ưu tiên hơn `.env`, kiểm tra giá trị port/quota/budget; không nhúng secret.
+- `auth.py`: so sánh key bằng `hmac.compare_digest`; key rỗng không cấp quyền.
+- `rate_limiter.py`: Lua atomic, sliding window 60 giây, thời gian lấy từ Redis;
+  key credential được SHA-256 trước khi dùng làm tên Redis key. Vượt quota trả 429 và Retry-After.
+- `cost_guard.py`: ngân sách **toàn dịch vụ theo ngày UTC**, dùng integer nanodollars.
+  Reserve mức tối đa trước khi gọi mock, settle theo usage sau khi thành công,
+  refund nếu mock thất bại. Lua bảo vệ ngân sách khi nhiều worker gọi đồng thời.
+- `main.py`: endpoint sync chạy trong thread pool; JSON log dùng serializer,
+  có request ID và thời gian xử lý, không ghi câu hỏi hay header credential.
+  Redis lỗi chặn /ask bằng 503; /health vẫn 200 và /ready trả 503.
+- Uvicorn quản lý SIGTERM, hoàn thành request trước khi cleanup Redis.
+  Docker chạy 2 worker mặc định, non-root, multi-stage, timeout graceful 8 giây.
+- Compose chờ Redis healthy; `railway.toml` và `render.yaml` đã có cấu hình triển khai.
+
+Giới hạn: mock ước lượng token bằng số ký tự/4; chi phí chỉ là phép tính minh họa,
+không có hóa đơn LLM thật. Khi thay provider cần dùng tokenizer/usage và enforce
+output-token limit phù hợp mức reserve. Process chết sau reserve có thể giữ phần
+reserve đến hết ngày, khiến quota bị tính dư theo hướng thận trọng. Redis cần
+được vận hành có persistence và backup phù hợp nếu dùng ngoài phạm vi lab.
 
 ---
 
@@ -52,98 +74,41 @@ Script tự khởi động agent của bạn, gọi API thật, build và chạy
 
 ---
 
-## Bản khung
 
-```
-06-lab-complete/
-├── app/
-│   ├── main.py           # TODO: /health, /ready, nối auth + rate limit + cost guard vào /ask, log JSON, shutdown
-│   ├── config.py         # TODO: đọc cấu hình từ biến môi trường
-│   ├── auth.py           # TODO: verify_api_key → 401
-│   ├── rate_limiter.py   # TODO: check_rate_limit → 429 (Redis)
-│   ├── cost_guard.py     # TODO: check_budget → 402, record_cost (Redis)
-│   └── redis_client.py   # TODO: kết nối Redis + redis_healthy() cho /ready
-├── utils/mock_llm.py     # Mock LLM — có sẵn, không cần sửa
-├── Dockerfile            # TODO: viết lại thành multi-stage production
-├── docker-compose.yml    # TODO: thêm redis
-├── .dockerignore         # TODO
-├── .env.example          # TODO: liệt kê đủ biến
-├── railway.toml          # TODO (hoặc render.yaml)
-├── render.yaml           # TODO (hoặc railway.toml)
-├── requirements.txt      # Có sẵn
-├── check_production_ready.py   # Script chấm — không sửa
-└── benchmark-observability/    # Part 7 — làm sau khi xong Part 6
-```
+## Kiểm tra lại
 
-**Gợi ý thứ tự làm:** `/health` → `config.py` → log JSON → `auth.py` → `redis_client.py` + `/ready` → `rate_limiter.py` → `cost_guard.py` → graceful shutdown → `Dockerfile` + `.dockerignore` → `docker-compose.yml` → `railway.toml` / `render.yaml`. Hướng dẫn từng bước: [CODE_LAB.md — Part 6](../CODE_LAB.md#part-6-final-project-60-phút).
-
----
-
-## Chạy local
+Chạy trong Part 6, bằng Python của WSL2:
 
 ```bash
-pip install -r requirements.txt
-cp .env.example .env
-
-# Chạy nhanh không cần Docker (cần Redis riêng nếu muốn test rate limit thật)
-AGENT_API_KEY=dev-key uvicorn app.main:app --reload
-
-# Chạy cả agent + redis
-docker compose up --build
-
-curl http://localhost:8000/health
-curl -X POST http://localhost:8000/ask \
-     -H "X-API-Key: dev-key" -H "Content-Type: application/json" \
-     -d '{"question": "What is deployment?"}'
+python check_production_ready.py --redis-url redis://127.0.0.1:6379/0
+python -m unittest discover -s tests -v
 ```
 
----
+Bộ chấm đầy đủ cần Docker đang chạy. Không dùng `--skip-docker` hay
+`--static-only` để kết luận PASS đầy đủ. Script chấm và golden dataset giữ nguyên.
 
-## Chấm bài
+Kiểm tra thêm từ root repo trên PowerShell:
 
-```bash
-python check_production_ready.py                 # chấm đầy đủ — cần Docker đang chạy
-python check_production_ready.py --skip-docker   # chế độ nhanh khi đang làm (bỏ build image)
-python check_production_ready.py --static-only   # chỉ đọc file, không chạy agent
-python check_production_ready.py --public-url https://your-app.railway.app   # thêm kiểm tra URL đã deploy
+```powershell
+.\.venv\Scripts\python.exe scripts/verify-cp5.py
 ```
 
-- Kết quả in theo từng tiêu chí: ✅ đạt · ❌ chưa đạt · ⚠️ chưa kiểm tra được.
-- **Chỉ PASS khi cả 12 tiêu chí ✅.** Mục ⚠️ (vd máy chưa bật Docker) cũng tính là chưa đạt, nên khi nộp bài phải chạy chế độ đầy đủ.
-- Lần đầu chạy, script build Docker image nên mất vài phút. Bài test stateless cần Redis: script dùng `REDIS_URL` nếu có, không thì tự bật container `redis:7-alpine` tạm thời.
+Script dùng project `k5-day14-final`, chọn cổng trống, kiểm tra stack thật và dừng
+stack trong finally. Không chạy đồng thời với một stack khác cùng project name.
+Bằng chứng nằm trong [reports/cp5](../reports/cp5/).
 
----
+## CP6 — Deploy tiếp theo
 
-## Deploy
+Railway: đặt Root Directory của service là `06-lab-complete`, dùng Dockerfile tại
+đó, tạo Redis và cấp `REDIS_URL` cùng secret `AGENT_API_KEY` qua platform variables.
+Render: chọn Blueprint path `06-lab-complete/render.yaml` trong repo;
+Blueprint đã chỉ rõ rootDir và Redis nội bộ. Không dùng Redis localhost trên cloud.
 
-**Railway**
+Sau deploy cần kiểm tra API thật và ghi `DEPLOYMENT.md`; cấu hình platform và
+PASS local chưa thay thế bằng chứng public URL. Chưa tạo service cloud trong CP5.
 
-```bash
-npm i -g @railway/cli
-railway login
-railway init
-railway variables set AGENT_API_KEY=your-secret-key
-railway up
-railway domain        # nhận public URL
-```
+## CP7–CP8 — Benchmark & Observability
 
-**Render:** push repo lên GitHub → Render Dashboard → New → Blueprint → chọn repo (Render đọc `render.yaml`) → điền secret → Deploy.
-
-Sau khi deploy: `python check_production_ready.py --public-url <URL>` và ghi URL vào `DEPLOYMENT.md` (xem [DAY14_DELIVERY_CHECKLIST.md](../DAY14_DELIVERY_CHECKLIST.md)).
-
----
-
-## Part 7 — Benchmark & Observability
-
-Agent đã chạy được, bước tiếp theo là đo xem nó **nhanh** và **đúng** tới đâu, rồi **giám sát** khi chạy thật:
-
-```bash
-cd benchmark-observability
-```
-
-| Thư mục | Nội dung |
-|---------|----------|
-| `develop/` | Agent có `/metrics`, load test (p50/p95/p99, SLO), eval trên golden dataset + quality gate |
-| `production/` | Docker Compose: agent x2 + Nginx + Prometheus + Grafana + Jaeger + Locust, 4 alert rules |
-
-Hướng dẫn đầy đủ: [benchmark-observability/README.md](benchmark-observability/README.md). Nộp kèm `BENCHMARK_REPORT.md` theo [mẫu](benchmark-observability/BENCHMARK_REPORT_TEMPLATE.md).
+Phần tiếp theo nằm tại [benchmark-observability/README.md](benchmark-observability/README.md).
+Báo cáo theo [mẫu](benchmark-observability/BENCHMARK_REPORT_TEMPLATE.md);
+chỉ điền số liệu sau khi thực sự chạy benchmark.

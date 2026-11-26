@@ -1,0 +1,11 @@
+$ docker exec k5-day14-scaling-agent-1 python -c import json, urllib.request, urllib.error
+results = []
+for path in ('/health', '/ready'):
+    try:
+        response = urllib.request.urlopen('http://127.0.0.1:8000'+path, timeout=20)
+        results.append({'path':path,'status':response.status,'body':json.loads(response.read())})
+    except urllib.error.HTTPError as error:
+        results.append({'path':path,'status':error.code,'body':json.loads(error.read())})
+print(json.dumps(results))
+
+[{"path": "/health", "status": 200, "body": {"status": "degraded", "instance_id": "instance-111222", "uptime_seconds": 22.6, "storage": "redis", "redis_connected": false}}, {"path": "/ready", "status": 503, "body": {"detail": "Redis not available"}}]

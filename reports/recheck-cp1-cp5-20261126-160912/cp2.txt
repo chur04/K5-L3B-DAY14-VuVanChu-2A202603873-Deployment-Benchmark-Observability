@@ -1,0 +1,1 @@
+CP2 OK: develop=1154.312 MB; advanced=162.882 MB; reduction=85.889%; replicas=2

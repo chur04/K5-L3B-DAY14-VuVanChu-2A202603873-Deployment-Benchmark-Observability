@@ -1,0 +1,1 @@
+CP4 local OK: health/ready=200; in-flight request=200; SIGTERM exit=0

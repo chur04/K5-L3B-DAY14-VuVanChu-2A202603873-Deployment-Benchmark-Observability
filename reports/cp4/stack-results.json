@@ -1,0 +1,378 @@
+{
+  "run_at": "2026-11-26T15:44:55.404650+07:00",
+  "project": "k5-day14-scaling",
+  "health": {
+    "method": "GET",
+    "path": "/health",
+    "status": 200,
+    "upstream": "172.23.0.3:8000",
+    "body": {
+      "status": "ok",
+      "instance_id": "instance-62ae57",
+      "uptime_seconds": 4.8,
+      "storage": "redis",
+      "redis_connected": true
+    }
+  },
+  "ready": {
+    "method": "GET",
+    "path": "/ready",
+    "status": 200,
+    "upstream": "172.23.0.4:8000",
+    "body": {
+      "ready": true,
+      "instance": "instance-687243"
+    }
+  },
+  "agents": [
+    {
+      "name": "k5-day14-scaling-agent-1",
+      "id": "4cfe27e1ed2de528eae65f4157b7adc39f792f4fb1939bcfd8d7fafe77b53206",
+      "health": "healthy",
+      "ip": "172.23.0.4"
+    },
+    {
+      "name": "k5-day14-scaling-agent-2",
+      "id": "6936ee945d21532539e75d3ce558020620fe70ff9f4b142655c0de97a8dc7f59",
+      "health": "healthy",
+      "ip": "172.23.0.3"
+    },
+    {
+      "name": "k5-day14-scaling-agent-3",
+      "id": "45cb67672342fe6977466f8ec7990eb3cc59669febd6bcc39b02a77076a97a25",
+      "health": "healthy",
+      "ip": "172.23.0.5"
+    }
+  ],
+  "original_script": {
+    "exit_code": 0,
+    "session_id": "5f767b4a-8123-48eb-94cc-bf5990ec3baf",
+    "instances_seen": [
+      "instance-018bbb",
+      "instance-62ae57",
+      "instance-687243"
+    ],
+    "history": {
+      "method": "GET",
+      "path": "/chat/5f767b4a-8123-48eb-94cc-bf5990ec3baf/history",
+      "status": 200,
+      "upstream": "172.23.0.5:8000",
+      "body": {
+        "session_id": "5f767b4a-8123-48eb-94cc-bf5990ec3baf",
+        "messages": [
+          {
+            "role": "user",
+            "content": "What is Docker?",
+            "timestamp": "2026-11-26T08:45:14.423502+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:14.548732+00:00"
+          },
+          {
+            "role": "user",
+            "content": "Why do we need containers?",
+            "timestamp": "2026-11-26T08:45:14.554423+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+            "timestamp": "2026-11-26T08:45:14.658241+00:00"
+          },
+          {
+            "role": "user",
+            "content": "What is Kubernetes?",
+            "timestamp": "2026-11-26T08:45:14.662523+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+            "timestamp": "2026-11-26T08:45:14.799101+00:00"
+          },
+          {
+            "role": "user",
+            "content": "How does load balancing work?",
+            "timestamp": "2026-11-26T08:45:14.805057+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+            "timestamp": "2026-11-26T08:45:14.923014+00:00"
+          },
+          {
+            "role": "user",
+            "content": "What is Redis used for?",
+            "timestamp": "2026-11-26T08:45:14.927937+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+            "timestamp": "2026-11-26T08:45:15.071706+00:00"
+          }
+        ],
+        "count": 10
+      }
+    }
+  },
+  "session_test": {
+    "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+    "turns": [
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "upstream": "172.23.0.3:8000",
+        "body": {
+          "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+          "question": "CP4 turn 1: What is Docker?",
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "turn": 2,
+          "served_by": "instance-62ae57",
+          "storage": "redis"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "upstream": "172.23.0.4:8000",
+        "body": {
+          "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+          "question": "CP4 turn 2: What is Docker?",
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "turn": 3,
+          "served_by": "instance-687243",
+          "storage": "redis"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "upstream": "172.23.0.5:8000",
+        "body": {
+          "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+          "question": "CP4 turn 3: What is Docker?",
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "turn": 4,
+          "served_by": "instance-018bbb",
+          "storage": "redis"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "upstream": "172.23.0.3:8000",
+        "body": {
+          "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+          "question": "CP4 turn 4: What is Docker?",
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "turn": 5,
+          "served_by": "instance-62ae57",
+          "storage": "redis"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/chat",
+        "status": 200,
+        "upstream": "172.23.0.4:8000",
+        "body": {
+          "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+          "question": "CP4 turn 5: What is Docker?",
+          "answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "turn": 6,
+          "served_by": "instance-687243",
+          "storage": "redis"
+        }
+      }
+    ],
+    "history_before_stop": {
+      "method": "GET",
+      "path": "/chat/a5ff3e13-45ef-4ddc-9468-1e079aa31fd5/history",
+      "status": 200,
+      "upstream": "172.23.0.5:8000",
+      "body": {
+        "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "CP4 turn 1: What is Docker?",
+            "timestamp": "2026-11-26T08:45:15.459342+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:15.587262+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 2: What is Docker?",
+            "timestamp": "2026-11-26T08:45:15.790549+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:15.891601+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 3: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.088649+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.213694+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 4: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.491028+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.631284+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 5: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.835003+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.942170+00:00"
+          }
+        ],
+        "count": 10
+      }
+    },
+    "redis_ttl_seconds": 3600
+  },
+  "failover": {
+    "stopped_agent": "k5-day14-scaling-agent-2",
+    "stopped_instance": "instance-62ae57",
+    "response": {
+      "method": "POST",
+      "path": "/chat",
+      "status": 200,
+      "upstream": "172.23.0.3:8000, 172.23.0.4:8000",
+      "body": {
+        "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+        "question": "CP4 turn 6: session after stopping an agent",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "turn": 7,
+        "served_by": "instance-687243",
+        "storage": "redis"
+      }
+    },
+    "history_after_stop": {
+      "method": "GET",
+      "path": "/chat/a5ff3e13-45ef-4ddc-9468-1e079aa31fd5/history",
+      "status": 200,
+      "upstream": "172.23.0.4:8000",
+      "body": {
+        "session_id": "a5ff3e13-45ef-4ddc-9468-1e079aa31fd5",
+        "messages": [
+          {
+            "role": "user",
+            "content": "CP4 turn 1: What is Docker?",
+            "timestamp": "2026-11-26T08:45:15.459342+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:15.587262+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 2: What is Docker?",
+            "timestamp": "2026-11-26T08:45:15.790549+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:15.891601+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 3: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.088649+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.213694+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 4: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.491028+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.631284+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 5: What is Docker?",
+            "timestamp": "2026-11-26T08:45:16.835003+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+            "timestamp": "2026-11-26T08:45:16.942170+00:00"
+          },
+          {
+            "role": "user",
+            "content": "CP4 turn 6: session after stopping an agent",
+            "timestamp": "2026-11-26T08:45:20.218095+00:00"
+          },
+          {
+            "role": "assistant",
+            "content": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+            "timestamp": "2026-11-26T08:45:20.324253+00:00"
+          }
+        ],
+        "count": 12
+      }
+    }
+  },
+  "restarted_agent_health": "healthy",
+  "redis_outage": [
+    {
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "degraded",
+        "instance_id": "instance-687243",
+        "uptime_seconds": 22.3,
+        "storage": "redis",
+        "redis_connected": false
+      }
+    },
+    {
+      "path": "/ready",
+      "status": 503,
+      "body": {
+        "detail": "Redis not available"
+      }
+    }
+  ],
+  "redis_recovered": {
+    "method": "GET",
+    "path": "/ready",
+    "status": 200,
+    "upstream": "172.23.0.4:8000",
+    "body": {
+      "ready": true,
+      "instance": "instance-687243"
+    }
+  },
+  "passed": true
+}

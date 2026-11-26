@@ -1,0 +1,2 @@
+$ docker stop day14-observability-nginx-1
+day14-observability-nginx-1

@@ -1,0 +1,1 @@
+CP4 stack OK: 3 healthy agents; original demo passed; failover history=12; Redis outage health=200/ready=503

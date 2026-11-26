@@ -1,0 +1,83 @@
+GET http://127.0.0.1:64189/health
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 09:09:17 GMT
+server: uvicorn
+content-length: 53
+content-type: application/json
+
+{"status": "ok", "uptime_seconds": 0.7, "container": true}
+
+POST http://127.0.0.1:64189/ask?question=What%20is%20Docker?
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 09:09:17 GMT
+server: uvicorn
+content-length: 103
+content-type: application/json
+
+{"answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"}
+
+GET http://127.0.0.1:64216/health
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 09:09:20 GMT
+server: uvicorn
+content-length: 95
+content-type: application/json
+
+{"status": "ok", "uptime_seconds": 0.4, "version": "2.0.0", "timestamp": "2026-11-26T09:09:20.728759"}
+
+POST http://127.0.0.1:64216/ask
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 09:09:20 GMT
+server: uvicorn
+content-length: 103
+content-type: application/json
+
+{"answer": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!"}
+
+GET http://127.0.0.1:64216/ready
+HTTP/1.1 200
+date: Thu, 26 Nov 2026 09:09:20 GMT
+server: uvicorn
+content-length: 14
+content-type: application/json
+
+{"ready": true}
+
+GET http://127.0.0.1/health
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 09:09:40 GMT
+content-type: application/json
+content-length: 95
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"status": "ok", "uptime_seconds": 4.7, "version": "2.0.0", "timestamp": "2026-11-26T09:09:40.257663"}
+
+GET http://127.0.0.1/ready
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 09:09:40 GMT
+content-type: application/json
+content-length: 14
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"ready": true}
+
+POST http://127.0.0.1/ask
+HTTP/1.1 200
+server: nginx
+date: Thu, 26 Nov 2026 09:09:40 GMT
+content-type: application/json
+content-length: 103
+connection: keep-alive
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+
+{"answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận."}

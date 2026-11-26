@@ -1,0 +1,2 @@
+ Container k5-day14-final-redis-1  Starting
+ Container k5-day14-final-redis-1  Started

@@ -1,0 +1,97 @@
+$ docker compose -p k5-day14-scaling -f 05-scaling-reliability/production/docker-compose.yml up -d --build --scale agent=3 --wait --wait-timeout 180
+#1 [internal] load local bake definitions
+#1 reading from stdin 564B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.23kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 224B done
+#6 DONE 0.0s
+
+#7 [runtime 3/7] WORKDIR /app
+#7 CACHED
+
+#8 [builder 4/5] COPY requirements.txt .
+#8 CACHED
+
+#9 [runtime 2/7] RUN groupadd -r agent && useradd -r -g agent -d /app agent
+#9 CACHED
+
+#10 [builder 2/5] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 4/7] COPY --from=builder /root/.local /home/agent/.local
+#11 CACHED
+
+#12 [runtime 6/7] COPY utils/ ./utils/
+#12 CACHED
+
+#13 [builder 3/5] RUN apt-get update && apt-get install -y gcc libpq-dev     && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 [runtime 5/7] COPY app.py .
+#14 CACHED
+
+#15 [builder 5/5] RUN pip install --no-cache-dir --user -r requirements.txt
+#15 CACHED
+
+#16 [runtime 7/7] RUN chown -R agent:agent /app
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 writing image sha256:cc6b2f647d275b083794bf2c6d8bb65655ff8199ffd36fc071fb6d988c92ed99 done
+#17 naming to docker.io/library/k5-day14-scaling-agent done
+#17 DONE 0.0s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+time="2026-11-26T16:09:56+07:00" level=warning msg="D:\\ProjectVin\\Day14\\K5-L3B-DAY14-VuVanChu-2A202603873-Deployment-Benchmark-Observability\\05-scaling-reliability\\production\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ agent  Built
+ Network k5-day14-scaling_agent_net  Creating
+ Network k5-day14-scaling_agent_net  Created
+ Container k5-day14-scaling-redis-1  Creating
+ Container k5-day14-scaling-redis-1  Created
+ Container k5-day14-scaling-agent-3  Creating
+ Container k5-day14-scaling-agent-1  Creating
+ Container k5-day14-scaling-agent-2  Creating
+ Container k5-day14-scaling-agent-2  Created
+ Container k5-day14-scaling-agent-3  Created
+ Container k5-day14-scaling-agent-1  Created
+ Container k5-day14-scaling-nginx-1  Creating
+ Container k5-day14-scaling-nginx-1  Created
+ Container k5-day14-scaling-redis-1  Starting
+ Container k5-day14-scaling-redis-1  Started
+ Container k5-day14-scaling-redis-1  Waiting
+ Container k5-day14-scaling-redis-1  Healthy
+ Container k5-day14-scaling-agent-1  Starting
+ Container k5-day14-scaling-agent-1  Started
+ Container k5-day14-scaling-agent-3  Starting
+ Container k5-day14-scaling-agent-3  Started
+ Container k5-day14-scaling-agent-2  Starting
+ Container k5-day14-scaling-agent-2  Started
+ Container k5-day14-scaling-nginx-1  Starting
+ Container k5-day14-scaling-nginx-1  Started
+ Container k5-day14-scaling-agent-1  Waiting
+ Container k5-day14-scaling-agent-3  Waiting
+ Container k5-day14-scaling-agent-2  Waiting
+ Container k5-day14-scaling-redis-1  Waiting
+ Container k5-day14-scaling-nginx-1  Waiting
+ Container k5-day14-scaling-nginx-1  Healthy
+ Container k5-day14-scaling-redis-1  Healthy
+ Container k5-day14-scaling-agent-1  Healthy
+ Container k5-day14-scaling-agent-3  Healthy
+ Container k5-day14-scaling-agent-2  Healthy

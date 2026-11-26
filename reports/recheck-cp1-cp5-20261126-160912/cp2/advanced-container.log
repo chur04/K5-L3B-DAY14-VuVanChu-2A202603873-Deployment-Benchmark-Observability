@@ -1,0 +1,18 @@
+$ docker logs day14-cp2-advanced-01d70f6b
+INFO:     172.17.0.1:41030 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41040 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41042 - "POST /ask HTTP/1.1" 200 OK
+INFO:     172.17.0.1:41048 - "GET /ready HTTP/1.1" 200 OK
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started parent process [1]
+INFO:     Started server process [9]
+INFO:     Waiting for application startup.
+{"time":"2026-11-26 09:09:20,363","level":"INFO","msg":"Starting agent..."}
+INFO:     Started server process [8]
+INFO:     Waiting for application startup.
+{"time":"2026-11-26 09:09:20,375","level":"INFO","msg":"Starting agent..."}
+{"time":"2026-11-26 09:09:20,463","level":"INFO","msg":"Agent ready"}
+INFO:     Application startup complete.
+{"time":"2026-11-26 09:09:20,475","level":"INFO","msg":"Agent ready"}
+INFO:     Application startup complete.
+{"time":"2026-11-26 09:09:20,926","level":"INFO","msg":"{"event": "request", "q_len": 15}"}

@@ -1,0 +1,81 @@
+$ docker compose -p k5-day14-scaling -f 05-scaling-reliability/production/docker-compose.yml logs --no-color
+agent-1  | ✅ Connected to Redis
+agent-1  | INFO:     Started server process [1]
+agent-1  | INFO:     Waiting for application startup.
+agent-1  | INFO:app:Starting instance instance-950f29
+agent-2  | ✅ Connected to Redis
+agent-2  | INFO:     Started server process [1]
+agent-2  | INFO:     Waiting for application startup.
+agent-2  | INFO:app:Starting instance instance-4c2b0a
+agent-2  | INFO:app:Storage: Redis ✅
+agent-2  | INFO:     Application startup complete.
+agent-2  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+agent-2  | INFO:     127.0.0.1:55826 - "GET /health HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "GET /ready HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "POST /chat HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "POST /chat HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "GET /chat/4623180f-8ab4-4ffb-b108-b7ba8a131a19/history HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "POST /chat HTTP/1.1" 200 OK
+agent-2  | INFO:     172.23.0.6:44078 - "GET /chat/cca8d52d-2e08-467d-8112-0e1805f6e5ee/history HTTP/1.1" 200 OK
+agent-2  | INFO:     127.0.0.1:45260 - "GET /health HTTP/1.1" 200 OK
+agent-3  | ✅ Connected to Redis
+agent-3  | INFO:     Started server process [1]
+agent-1  | INFO:app:Storage: Redis ✅
+agent-3  | INFO:     Waiting for application startup.
+nginx-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+nginx-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+nginx-1  | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+nginx-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+nginx-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+agent-3  | INFO:app:Starting instance instance-7d05fe
+agent-3  | INFO:app:Storage: Redis ✅
+agent-3  | INFO:     Application startup complete.
+nginx-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:48 +0000] "GET /ready HTTP/1.1" 200 43 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:48 +0000] "GET /ready HTTP/1.1" 200 43 "-" "python-httpx/0.27.2"
+agent-3  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+agent-3  | INFO:     127.0.0.1:55830 - "GET /health HTTP/1.1" 200 OK
+agent-3  | INFO:     172.23.0.6:41974 - "GET /ready HTTP/1.1" 200 OK
+agent-3  | INFO:     172.23.0.6:41974 - "POST /chat HTTP/1.1" 200 OK
+agent-3  | INFO:     172.23.0.6:41974 - "GET /chat/4623180f-8ab4-4ffb-b108-b7ba8a131a19/history HTTP/1.1" 200 OK
+agent-3  | INFO:     172.23.0.6:41974 - "POST /chat HTTP/1.1" 200 OK
+agent-3  | INFO:     172.23.0.6:41974 - "POST /chat HTTP/1.1" 200 OK
+agent-3  | INFO:     127.0.0.1:45268 - "GET /health HTTP/1.1" 200 OK
+agent-1  | INFO:     Application startup complete.
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:49 +0000] "POST /chat HTTP/1.1" 200 241 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:49 +0000] "POST /chat HTTP/1.1" 200 244 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:49 +0000] "POST /chat HTTP/1.1" 200 237 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:49 +0000] "POST /chat HTTP/1.1" 200 247 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:50 +0000] "POST /chat HTTP/1.1" 200 241 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:50 +0000] "GET /chat/4623180f-8ab4-4ffb-b108-b7ba8a131a19/history HTTP/1.1" 200 1392 "-" "Python-urllib/3.12"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:50 +0000] "GET /chat/4623180f-8ab4-4ffb-b108-b7ba8a131a19/history HTTP/1.1" 200 1392 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:50 +0000] "POST /chat HTTP/1.1" 200 253 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:50 +0000] "POST /chat HTTP/1.1" 200 253 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:51 +0000] "POST /chat HTTP/1.1" 200 253 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:51 +0000] "POST /chat HTTP/1.1" 200 253 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:51 +0000] "POST /chat HTTP/1.1" 200 253 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:43:52 +0000] "GET /chat/cca8d52d-2e08-467d-8112-0e1805f6e5ee/history HTTP/1.1" 200 1447 "-" "python-httpx/0.27.2"
+nginx-1  | 172.23.0.1 - - [26/Nov/2026:08:44:13 +0000] "POST /chat HTTP/1.1" 499 0 "-" "python-httpx/0.27.2"
+agent-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+agent-1  | INFO:     127.0.0.1:55824 - "GET /health HTTP/1.1" 200 OK
+agent-1  | INFO:     172.23.0.6:37648 - "GET /health HTTP/1.1" 200 OK
+agent-1  | INFO:     172.23.0.6:37648 - "POST /chat HTTP/1.1" 200 OK
+agent-1  | INFO:     172.23.0.6:37648 - "POST /chat HTTP/1.1" 200 OK
+agent-1  | INFO:     172.23.0.6:37648 - "POST /chat HTTP/1.1" 200 OK
+agent-1  | INFO:     172.23.0.6:37648 - "POST /chat HTTP/1.1" 200 OK
+agent-1  | INFO:     Shutting down
+agent-1  | INFO:     Waiting for application shutdown.
+agent-1  | INFO:app:Instance instance-950f29 shutting down
+agent-1  | INFO:     Application shutdown complete.
+agent-1  | INFO:     Finished server process [1]
+redis-1  | 1:C 26 Nov 2026 08:43:31.299 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 26 Nov 2026 08:43:31.300 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+redis-1  | 1:C 26 Nov 2026 08:43:31.300 * Configuration loaded
+redis-1  | 1:M 26 Nov 2026 08:43:31.301 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 26 Nov 2026 08:43:31.306 * Running mode=standalone, port=6379.
+redis-1  | 1:M 26 Nov 2026 08:43:31.307 * Server initialized
+redis-1  | 1:M 26 Nov 2026 08:43:31.308 * Ready to accept connections tcp
+time="2026-11-26T15:44:13+07:00" level=warning msg="D:\\ProjectVin\\Day14\\K5-L3B-DAY14-VuVanChu-2A202603873-Deployment-Benchmark-Observability\\05-scaling-reliability\\production\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"

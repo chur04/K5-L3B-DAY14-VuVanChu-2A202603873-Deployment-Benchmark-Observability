@@ -1,0 +1,4 @@
+$ docker images my-agent --no-trunc
+REPOSITORY   TAG        IMAGE ID                                                                  CREATED          SIZE
+my-agent     advanced   sha256:ac5ed2ac94b5b707f4a503c99accb59ebdbeba49a1dfe225f43463d72a1e07db   10 seconds ago   163MB
+my-agent     develop    sha256:6a2782c08ffa606084722eaca887afd0f6212ded30a742aae6ad59bd7118844e   3 minutes ago    1.15GB

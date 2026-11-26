@@ -1,0 +1,19 @@
+2026-11-26 15:35:28,528 INFO Starting agent on port 51323
+INFO:     Started server process [8042]
+INFO:     Waiting for application startup.
+2026-11-26 15:35:28,565 INFO Agent starting up...
+2026-11-26 15:35:28,565 INFO Loading model and checking dependencies...
+2026-11-26 15:35:28,766 INFO ✅ Agent is ready!
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:51323 (Press CTRL+C to quit)
+INFO:     127.0.0.1:33032 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33032 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33032 - "GET /ready HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     127.0.0.1:33032 - "POST /ask?question=Graceful%20shutdown%20test HTTP/1.1" 200 OK
+INFO:     Waiting for application shutdown.
+2026-11-26 15:35:31,977 INFO 🔄 Graceful shutdown initiated...
+2026-11-26 15:35:31,978 INFO ✅ Shutdown complete
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8042]
+2026-11-26 15:35:31,979 INFO Received signal 15 — uvicorn will handle graceful shutdown

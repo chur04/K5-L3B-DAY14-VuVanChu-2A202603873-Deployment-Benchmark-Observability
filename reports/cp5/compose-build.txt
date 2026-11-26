@@ -1,0 +1,160 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 524B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B done
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/python:3.11-slim
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.69kB done
+#6 DONE 0.0s
+
+#7 [builder 2/5] WORKDIR /build
+#7 CACHED
+
+#8 [builder 3/5] RUN python -m venv /opt/venv
+#8 CACHED
+
+#9 [builder 4/5] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [builder 5/5] RUN /opt/venv/bin/pip install --disable-pip-version-check --no-cache-dir -r requirements.txt
+#10 0.953 Collecting fastapi==0.115.0 (from -r requirements.txt (line 1))
+#10 1.291   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#10 1.447 Collecting uvicorn==0.30.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 1.510   Downloading uvicorn-0.30.0-py3-none-any.whl.metadata (6.3 kB)
+#10 2.090 Collecting pydantic==2.9.0 (from -r requirements.txt (line 3))
+#10 2.175   Downloading pydantic-2.9.0-py3-none-any.whl.metadata (146 kB)
+#10 2.290      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 146.9/146.9 kB 1.2 MB/s eta 0:00:00
+#10 2.390 Collecting pyjwt==2.9.0 (from -r requirements.txt (line 4))
+#10 2.447   Downloading PyJWT-2.9.0-py3-none-any.whl.metadata (3.0 kB)
+#10 2.533 Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 5))
+#10 2.598   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#10 2.744 Collecting redis==5.1.0 (from -r requirements.txt (line 6))
+#10 2.810   Downloading redis-5.1.0-py3-none-any.whl.metadata (9.1 kB)
+#10 3.189 Collecting psutil==6.0.0 (from -r requirements.txt (line 7))
+#10 3.244   Downloading psutil-6.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+#10 3.452 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#10 3.590   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#10 3.743 Collecting typing-extensions>=4.8.0 (from fastapi==0.115.0->-r requirements.txt (line 1))
+#10 3.819   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#10 3.922 Collecting click>=7.0 (from uvicorn==0.30.0->uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 4.010   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 4.091 Collecting h11>=0.8 (from uvicorn==0.30.0->uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 4.188   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#10 4.269 Collecting annotated-types>=0.4.0 (from pydantic==2.9.0->-r requirements.txt (line 3))
+#10 4.369   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#10 11.51 Collecting pydantic-core==2.23.2 (from pydantic==2.9.0->-r requirements.txt (line 3))
+#10 11.62   Downloading pydantic_core-2.23.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#10 11.71 Collecting tzdata (from pydantic==2.9.0->-r requirements.txt (line 3))
+#10 11.79   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#10 12.16 Collecting httptools>=0.5.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 12.25   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#10 12.53 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 12.60   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#10 12.86 Collecting uvloop!=0.15.0,!=0.15.1,>=0.14.0 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 12.91   Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+#10 13.46 Collecting watchfiles>=0.13 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 13.52   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#10 14.35 Collecting websockets>=10.4 (from uvicorn[standard]==0.30.0->-r requirements.txt (line 2))
+#10 14.41   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#10 14.58 Collecting anyio<5,>=3.4.0 (from starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#10 14.64   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#10 14.77 Collecting idna>=2.8 (from anyio<5,>=3.4.0->starlette<0.39.0,>=0.37.2->fastapi==0.115.0->-r requirements.txt (line 1))
+#10 14.83   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#10 14.91 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#10 14.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.6/94.6 kB 3.7 MB/s eta 0:00:00
+#10 15.00 Downloading uvicorn-0.30.0-py3-none-any.whl (62 kB)
+#10 15.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 2.3 MB/s eta 0:00:00
+#10 15.12 Downloading pydantic-2.9.0-py3-none-any.whl (434 kB)
+#10 15.35    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 434.3/434.3 kB 1.9 MB/s eta 0:00:00
+#10 15.41 Downloading PyJWT-2.9.0-py3-none-any.whl (22 kB)
+#10 15.48 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#10 15.56 Downloading redis-5.1.0-py3-none-any.whl (261 kB)
+#10 15.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.2/261.2 kB 2.5 MB/s eta 0:00:00
+#10 15.73 Downloading psutil-6.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (290 kB)
+#10 15.81    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 290.5/290.5 kB 4.0 MB/s eta 0:00:00
+#10 15.87 Downloading pydantic_core-2.23.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#10 17.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.6 MB/s eta 0:00:00
+#10 17.23 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#10 17.30 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 17.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 1.4 MB/s eta 0:00:00
+#10 17.44 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#10 17.54 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#10 17.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 1.2 MB/s eta 0:00:00
+#10 18.21 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#10 19.09    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 939.9 kB/s eta 0:00:00
+#10 19.16 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#10 19.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.5/71.5 kB 2.3 MB/s eta 0:00:00
+#10 19.34 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 19.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 496.4 kB/s eta 0:00:00
+#10 19.50 Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#10 23.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 1.1 MB/s eta 0:00:00
+#10 23.23 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#10 23.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 1.4 MB/s eta 0:00:00
+#10 23.64 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#10 23.75    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 2.0 MB/s eta 0:00:00
+#10 23.81 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#10 24.05    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 1.4 MB/s eta 0:00:00
+#10 24.13 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#10 24.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 1.9 MB/s eta 0:00:00
+#10 24.26 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#10 24.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 1.6 MB/s eta 0:00:00
+#10 24.45 Installing collected packages: websockets, uvloop, tzdata, typing-extensions, redis, pyyaml, python-dotenv, pyjwt, psutil, idna, httptools, h11, click, annotated-types, uvicorn, pydantic-core, anyio, watchfiles, starlette, pydantic, fastapi
+#10 26.27 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.115.0 h11-0.16.0 httptools-0.9.0 idna-3.20 psutil-6.0.0 pydantic-2.9.0 pydantic-core-2.23.2 pyjwt-2.9.0 python-dotenv-1.0.1 pyyaml-6.0.4 redis-5.1.0 starlette-0.38.6 typing-extensions-4.16.0 tzdata-2026.6 uvicorn-0.30.0 uvloop-0.23.0 watchfiles-1.3.0 websockets-17.4
+#10 DONE 26.8s
+
+#11 [runtime 2/6] RUN groupadd --system agent && useradd --system --gid agent --home-dir /app agent
+#11 CACHED
+
+#12 [runtime 3/6] WORKDIR /app
+#12 CACHED
+
+#13 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+#13 DONE 0.8s
+
+#14 [runtime 5/6] COPY --chown=agent:agent app/ ./app/
+#14 DONE 0.0s
+
+#15 [runtime 6/6] COPY --chown=agent:agent utils/ ./utils/
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.6s done
+#16 writing image sha256:7742e4901714dfc1f5db8f2ed50cf17304835a2cee3af6587806fa827e67978d done
+#16 naming to docker.io/library/k5-day14-final-agent done
+#16 DONE 0.7s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ agent  Built
+ Network k5-day14-final_default  Creating
+ Network k5-day14-final_default  Created
+ Volume "k5-day14-final_redis_data"  Creating
+ Volume "k5-day14-final_redis_data"  Created
+ Container k5-day14-final-redis-1  Creating
+ Container k5-day14-final-redis-1  Created
+ Container k5-day14-final-agent-1  Creating
+ Container k5-day14-final-agent-1  Created
+ Container k5-day14-final-redis-1  Starting
+ Container k5-day14-final-redis-1  Started
+ Container k5-day14-final-redis-1  Waiting
+ Container k5-day14-final-redis-1  Healthy
+ Container k5-day14-final-agent-1  Starting
+ Container k5-day14-final-agent-1  Started
+ Container k5-day14-final-agent-1  Waiting
+ Container k5-day14-final-redis-1  Waiting
+ Container k5-day14-final-redis-1  Healthy
+ Container k5-day14-final-agent-1  Healthy

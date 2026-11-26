@@ -1,0 +1,8 @@
+$ docker logs day14-cp2-develop-149e61b0
+INFO:     172.17.0.1:47528 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47530 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:47540 - "POST /ask?question=What%20is%20Docker? HTTP/1.1" 200 OK
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

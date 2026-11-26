@@ -1,0 +1,2 @@
+$ docker stop k5-day14-scaling-agent-1
+k5-day14-scaling-agent-1

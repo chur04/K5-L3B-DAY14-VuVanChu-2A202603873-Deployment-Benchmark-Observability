@@ -1,0 +1,13 @@
+{
+  "reviewed_at": "2026-11-26T16:11:32.697742+07:00",
+  "mission_links_checked": 74,
+  "missing_links": [],
+  "cp2_image_ids_and_sizes_match_original": true,
+  "numeric_and_status_checks_passed": true,
+  "protected_sha256": {
+    "06-lab-complete/check_production_ready.py": "73E4A70C13BA1127FFD7FAFE14D2B9F6CE6EC016DCCAFD8CA3D416CF8817268A",
+    "06-lab-complete/benchmark-observability/develop/eval/golden_dataset.jsonl": "22E672344EF72779959F3CF480391CEF247B2F8CE86415010DDEA9B315E959EC"
+  },
+  "part6_credential_in_recheck_evidence": false,
+  "part6_env_tracked": false
+}

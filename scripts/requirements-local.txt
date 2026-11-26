@@ -1,0 +1,5 @@
+# Shared environment for Parts 1, 2, 3, 5, 6 and 7.
+# Part 4 production requires a separate environment (Pydantic >= 2.11).
+-r ../06-lab-complete/requirements.txt
+-r ../06-lab-complete/benchmark-observability/develop/requirements.txt
+-r ../06-lab-complete/benchmark-observability/production/requirements.txt

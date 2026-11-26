@@ -1,0 +1,20 @@
+agent-1  | INFO:     Uvicorn running on http://0.0.0.0:63618 (Press CTRL+C to quit)
+agent-1  | INFO:     Started parent process [1]
+agent-1  | INFO:     Started server process [8]
+agent-1  | INFO:     Waiting for application startup.
+agent-1  | {"ts": "2026-11-26T09:05:26.277605+00:00", "level": "INFO", "event": "startup", "environment": "development"}
+agent-1  | INFO:     Application startup complete.
+agent-1  | INFO:     Started server process [9]
+agent-1  | INFO:     Waiting for application startup.
+agent-1  | {"ts": "2026-11-26T09:05:26.332095+00:00", "level": "INFO", "event": "startup", "environment": "development"}
+agent-1  | INFO:     Application startup complete.
+agent-1  | {"ts": "2026-11-26T09:05:29.788780+00:00", "level": "INFO", "event": "http_request", "request_id": "c34aa7aa8fe24d36921dfce858ce0439", "method": "GET", "route": "/health", "status": 200, "ms": 1.07}
+agent-1  | {"ts": "2026-11-26T09:05:30.276501+00:00", "level": "INFO", "event": "http_request", "request_id": "94028870980e432e8a4c437cf15be3ad", "method": "GET", "route": "/health", "status": 200, "ms": 1.13}
+agent-1  | {"ts": "2026-11-26T09:05:30.288433+00:00", "level": "INFO", "event": "http_request", "request_id": "fe4e63918dd8475ebe857cdb755607a6", "method": "GET", "route": "/ready", "status": 200, "ms": 9.82}
+agent-1  | {"ts": "2026-11-26T09:05:30.291528+00:00", "level": "INFO", "event": "http_request", "request_id": "d41a782f45184948abfd0e6bdf5314eb", "method": "POST", "route": "/ask", "status": 401, "ms": 0.87}
+agent-1  | {"ts": "2026-11-26T09:05:30.400445+00:00", "level": "INFO", "event": "http_request", "request_id": "a6179e89bc054a1ea9743b99d4f525a4", "method": "POST", "route": "/ask", "status": 200, "ms": 107.53}
+agent-1  | {"ts": "2026-11-26T09:05:31.196602+00:00", "level": "INFO", "event": "http_request", "request_id": "e1be981caf384e4482160d86cefd0f82", "method": "GET", "route": "/health", "status": 200, "ms": 0.57}
+agent-1  | {"ts": "2026-11-26T09:05:35.200537+00:00", "level": "INFO", "event": "http_request", "request_id": "d8f56bb443ab46fc8b07b9d8424e7592", "method": "GET", "route": "/ready", "status": 503, "ms": 4002.3}
+agent-1  | {"ts": "2026-11-26T09:05:39.208623+00:00", "level": "WARNING", "event": "redis_unavailable", "error_type": "ConnectionError"}
+agent-1  | {"ts": "2026-11-26T09:05:39.208889+00:00", "level": "INFO", "event": "http_request", "request_id": "658ef54719f3471fba6a94cd0c98c8fb", "method": "POST", "route": "/ask", "status": 503, "ms": 4006.41}
+agent-1  | {"ts": "2026-11-26T09:05:39.520164+00:00", "level": "INFO", "event": "http_request", "request_id": "220bec1e968344aa9e83a69e2d5bea64", "method": "GET", "route": "/ready", "status": 200, "ms": 1.89}

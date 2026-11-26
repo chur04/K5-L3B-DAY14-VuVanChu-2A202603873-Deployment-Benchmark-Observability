@@ -1,0 +1,47 @@
+INFO:     Started server process [8340]
+INFO:     Waiting for application startup.
+INFO:app:Security layer initialized
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64388 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64390 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64407 - "POST /ask HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64408 - "POST /ask HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:64409 - "POST /ask HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64413 - "POST /auth/token HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:64414 - "POST /auth/token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64415 - "GET /admin/stats HTTP/1.1" 403 Forbidden
+INFO:cost_guard:Usage: user=student req=1 cost=$0.0000/1.0
+INFO:     127.0.0.1:64422 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=2 cost=$0.0000/1.0
+INFO:     127.0.0.1:64423 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=3 cost=$0.0001/1.0
+INFO:     127.0.0.1:64424 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=4 cost=$0.0001/1.0
+INFO:     127.0.0.1:64425 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=5 cost=$0.0001/1.0
+INFO:     127.0.0.1:64426 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=6 cost=$0.0001/1.0
+INFO:     127.0.0.1:64427 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=7 cost=$0.0001/1.0
+INFO:     127.0.0.1:64428 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=8 cost=$0.0002/1.0
+INFO:     127.0.0.1:64429 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=9 cost=$0.0002/1.0
+INFO:     127.0.0.1:64441 - "POST /ask HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=student req=10 cost=$0.0002/1.0
+INFO:     127.0.0.1:64442 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64443 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64444 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64445 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64446 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64447 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64448 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64449 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64450 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64451 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64452 - "POST /ask HTTP/1.1" 429 Too Many Requests
+INFO:     127.0.0.1:64453 - "GET /me/usage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64454 - "POST /auth/token HTTP/1.1" 200 OK
+INFO:cost_guard:Usage: user=teacher req=1 cost=$0.0000/1.0
+INFO:     127.0.0.1:64455 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64456 - "GET /admin/stats HTTP/1.1" 200 OK

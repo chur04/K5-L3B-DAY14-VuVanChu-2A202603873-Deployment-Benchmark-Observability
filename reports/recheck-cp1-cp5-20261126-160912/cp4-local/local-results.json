@@ -1,0 +1,49 @@
+{
+  "run_at": "2026-11-26T16:09:51.085969+07:00",
+  "os_name": "posix",
+  "python": "3.12.3",
+  "port": 35783,
+  "command": "python app.py",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "uptime_seconds": 0.3,
+        "version": "1.0.0",
+        "environment": "development",
+        "timestamp": "2026-11-26T09:09:51.952626+00:00",
+        "checks": {
+          "memory": {
+            "status": "ok",
+            "used_percent": 35.6
+          }
+        }
+      }
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "body": {
+        "ready": true,
+        "in_flight_requests": 1
+      }
+    }
+  ],
+  "shutdown": {
+    "signal": "SIGTERM",
+    "request_in_flight_when_signalled": true,
+    "delay_before_signal_s": 0.5,
+    "exit_code": 0,
+    "signal_to_exit_s": 2.6806,
+    "request": {
+      "status": 200,
+      "body": {
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận."
+      },
+      "duration_s": 3.0162
+    }
+  },
+  "passed": true
+}

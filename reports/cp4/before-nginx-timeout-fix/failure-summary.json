@@ -1,0 +1,8 @@
+{
+  "operation": "POST /chat after stopping the first serving agent",
+  "client_timeout_s": 20,
+  "observed_exception": "httpx.ReadTimeout",
+  "proxy_connect_timeout_explicitly_configured": false,
+  "original_demo_passed": true,
+  "original_demo_messages": 10
+}

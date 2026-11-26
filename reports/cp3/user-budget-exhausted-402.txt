@@ -1,0 +1,12 @@
+HTTP/1.1 402 Payment Required
+date: Thu, 26 Nov 2026 08:28:39 GMT
+server: uvicorn
+content-length: 109
+content-type: application/json
+vary: Origin
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-xss-protection: 1; mode=block
+referrer-policy: strict-origin-when-cross-origin
+
+{"detail":{"error":"Daily budget exceeded","used_usd":1.9e-05,"budget_usd":1e-06,"resets_at":"midnight UTC"}}

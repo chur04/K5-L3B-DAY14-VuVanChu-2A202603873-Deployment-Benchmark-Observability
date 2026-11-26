@@ -1,0 +1,103 @@
+MOI TRUONG DAY 14 - KIEM TRA NGAY 26/11/2026 (GMT+7)
+
+Da cai va cau hinh
+- Windows: Python 3.12.9 tai .venv, khong dung Python 3.15 mac dinh cua may.
+- WSL2: Ubuntu-24.04, user day14, Python 3.12.3, Go 1.22.2,
+  build-essential, pip/venv, Git, curl; Docker Desktop integration hoat dong.
+- Node.js 22.22.0 / npm 10.9.4 da co; da cai Railway CLI 5.75.0 tren Windows.
+- Tat ca requirements Python da cai. Part 4 production dung venv rieng vi
+  Pydantic >= 2.11 xung dot voi Pydantic == 2.9.0 cua Part 6/7.
+- Da tao cac file .env tu .env.example va .env.local can cho Compose.
+- Da sua PYTHONUSERBASE trong Dockerfile observability de agent tim thay uvicorn.
+
+Bat dau trong WSL2 (khuyen nghi cho bai lab)
+1. Mo PowerShell, chay:
+   wsl -d Ubuntu-24.04 -u day14
+2. Trong terminal Ubuntu:
+   cd /mnt/d/ProjectVin/Day14/K5-L3B-DAY14-VuVanChu-2A202603873-Deployment-Benchmark-Observability
+   source scripts/activate-environment.sh
+   python scripts/check-environment.py --services
+3. Chay vi du dau tien:
+   cd 01-localhost-vs-production/develop
+   python app.py
+   # Terminal khac: curl -X POST 'http://localhost:8000/ask?question=Hello'
+
+Part 4 production: doi sang moi truong rieng truoc khi chay
+   source ~/.venvs/day14-gateway/bin/activate
+   cd 04-api-gateway/production
+   python app.py
+
+Windows PowerShell (tu thu muc goc repo)
+   . .\scripts\activate-environment.ps1
+   python scripts/check-environment.py --services
+Neu execution policy chan script, dung Python truc tiep:
+   .\.venv\Scripts\python.exe scripts/check-environment.py --services
+Part 4 production dung:
+   .\04-api-gateway\production\.venv\Scripts\python.exe
+Khong dung Python Windows cho tieu chi graceful shutdown cua script cham Part 6.
+
+Dich vu da bat
+- API observable: http://localhost:8080 (POST /ask, X-API-Key: day14-lab-key).
+- Grafana: http://localhost:3000 (tai khoan lab admin / admin).
+- Prometheus: http://localhost:9090
+- Jaeger: http://localhost:16686
+- Locust: http://localhost:8089 (chua tu chay load test).
+- Redis local: redis://127.0.0.1:6379/0
+Port 8000 de trong cho cac vi du local. Part 5 va observability cung dung
+port 8080: dung observability truoc khi bat stack Part 5.
+
+Lenh quan ly dich vu (tu thu muc goc repo, ca Windows va WSL)
+   docker compose -p day14-local -f compose.environment.yml up -d --wait
+   docker compose -p day14-observability -f 06-lab-complete/benchmark-observability/production/docker-compose.yml up -d --build
+   docker compose -p day14-observability -f 06-lab-complete/benchmark-observability/production/docker-compose.yml down
+   docker compose -p day14-local -f compose.environment.yml down
+Khong them -v neu muon giu du lieu Redis local.
+
+Cai lai thu vien
+- PowerShell: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-environment.ps1
+- WSL: bash scripts/setup-environment.sh
+- WSL venv: ~/.venvs/day14 va ~/.venvs/day14-gateway
+- Windows venv: .venv va 04-api-gateway/production/.venv
+- Script activate dat PYTHONPATH ve goc repo de utils dung chung cua Part 2
+  cung import duoc khi chay Python truc tiep, ngoai container.
+
+Ket qua kiem tra thuc te
+- Import thanh cong 12 ung dung tren Windows va WSL2.
+- pip check: khong co xung dot dependency trong moi truong chinh va gateway.
+- Redis PING thanh cong tren Windows va WSL2.
+- 5 endpoint van hanh HTTP 200; /ask thieu key tra 401, dung key tra 200.
+- Hai agent container healthy; Prometheus scrape ca hai agent thanh cong.
+- Jaeger nhan trace cua request /ask (API cua ban nay: /api/v3/services).
+- promtool test rules alert_rules_test.yml: SUCCESS.
+- Part 4 production: login student/demo123 va /ask voi JWT tra thanh cong.
+- Compose Part 2 va Part 5: config hop le, da tao du env_file can thiet.
+
+Phan chua hoan thien cua project
+- Cap nhat CP5: Part 6 da hoan thien va PASS 12/12, 43/43 checks voi Docker.
+  .env local da duoc bo sung bien va secret rieng; file nay bi Git bo qua.
+  Them 6 integration tests (rate/budget dong thoi, input, Redis loi, JSON log).
+  Compose that: UID 999, 2 workers, port thay the, Redis down/recovery deu dat.
+  Bang chung: reports/cp5/; huong dan: 06-lab-complete/README.md.
+  Script chay lai stack CP5: .venv\\Scripts\\python.exe scripts/verify-cp5.py.
+  Stack kiem tra da dung; image va volume rieng con giu de su dung lai.
+- Chua dang nhap Railway/Render/GCP, chua tao service hay deploy cloud.
+  Railway CLI da san sang; buoc dang nhap can tai khoan cua ban.
+- Cap nhat CP2: da build my-agent:develop va my-agent:advanced, kiem tra stack
+  Part 2 voi hai replica thanh cong; xem MISSION_ANSWERS.md va reports/cp2/.
+  Cap nhat CP4: da build k5-day14-scaling-agent, test 3 replica, session Redis va
+  graceful shutdown thanh cong; xem reports/cp4/. Go 1.22 da cai native trong WSL;
+  chua tai image Docker Go day du.
+- Docker Hub gap HTTP 429 khi tai them image. Da tai Python slim, Redis 7
+  va Qdrant qua mirror.gcr.io roi gan tag goc cuc bo. Neu gap lai, dang nhap
+  Docker Hub hoac tai dung image qua mirror; khong can doi dependency Python.
+
+Tai lieu tham chieu
+https://learn.microsoft.com/en-us/windows/wsl/basic-commands
+https://docs.docker.com/desktop/features/wsl/
+
+AI log cho thay doi moi truong
+- Yeu cau: kiem tra project va cai day du moi truong.
+- Thay doi: tao script setup/activate/check, Redis Compose rieng, tao env local;
+  them PYTHONUSERBASE vao Dockerfile Part 7 de sua loi ModuleNotFoundError uvicorn.
+- Kiem tra: cac lenh va ket qua thuc te liet ke o tren; khong tao so lieu
+  benchmark, khong sua script cham hoac golden dataset.
